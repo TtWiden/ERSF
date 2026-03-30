@@ -54,10 +54,10 @@ img {
   top: 0;
   left: 0;
   width: 100%;
-  height: 76px;
+  height: 64px;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
   transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
@@ -67,12 +67,13 @@ img {
 
 .header-inner {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  height: 64px;
 }
 
 .logo {
@@ -116,13 +117,13 @@ img {
   top: 0;
   left: 0;
   right: 0;
-  height: 56px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 80px 0 40px;
   z-index: 1050;
   pointer-events: none;
 }
@@ -212,9 +213,19 @@ img {
 /* Mobile-only elements: hide on desktop */
 .nav-close,
 .nav-drawer-header,
+.nav-back-btn,
+.nav-close-btn,
+.nav-drawer-brand,
 .menu-subtext,
 .nav-drawer-footer {
   display: none;
+}
+
+/* Safety clamp: prevent drawer logo from ever growing large */
+.nav-drawer-logo {
+  width: 48px !important;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Hamburger */
@@ -872,16 +883,19 @@ img {
 }
 
 .service-card-img {
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 180px;
+  overflow: hidden;
 }
 
-.service-card-img svg {
-  width: 64px;
-  height: 64px;
-  opacity: 0.9;
+.service-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-card-img img {
+  transform: scale(1.05);
 }
 
 .service-card-body {
@@ -1722,85 +1736,130 @@ img {
 /* ===================================
    Footer
    =================================== */
+/* ── Footer: 深绀色 + 金色 三列布局 ── */
 .footer {
-  background: #1a1a2e;
-  color: rgba(255, 255, 255, 0.7);
-  padding: 60px 0 0;
+  background: #0B1F3A;
+  color: #A0AAB2;
+  border-top: 1px solid rgba(201, 169, 110, 0.3);
 }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.footer-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 40px 0;
 }
 
-.footer-logo {
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ── Left column: Brand & Vision ── */
+.footer-brand {
   display: flex;
   flex-direction: column;
+}
+
+.footer-logo-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
   margin-bottom: 16px;
 }
 
 .footer-logo-main {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: 0.05em;
+  line-height: 1.4;
 }
 
 .footer-logo-sub {
-  font-size: 0.625rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.45);
   letter-spacing: 0.08em;
+  margin-top: 2px;
 }
 
-.footer-address {
-  font-size: 0.8rem;
-  margin-bottom: 4px;
-  line-height: 1.6;
+.footer-vision {
+  font-family: "Yu Mincho", "Shippori Mincho", "Noto Serif JP", serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.8;
+  margin-top: 20px;
+  letter-spacing: 0.04em;
 }
 
-.footer-email a {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.7);
-  transition: color 0.3s;
-}
-
-.footer-email a:hover {
-  color: #fff;
-}
-
-.footer-tel {
-  font-size: 0.8rem;
-  margin-top: 4px;
-  line-height: 1.6;
-}
-
-.footer-nav ul {
+/* ── Center column: Contact ── */
+.footer-contact {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
-.footer-nav a {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.6);
-  transition: color 0.3s;
+.footer-contact p {
+  font-size: 0.8rem;
+  color: #A0AAB2;
+  line-height: 1.9;
 }
 
-.footer-nav a:hover {
-  color: #fff;
+.footer-contact a {
+  color: #A0AAB2;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
 }
 
+.footer-contact a:hover {
+  color: #C9A96E;
+  transform: translateX(3px);
+}
+
+/* ── Right column: Links ── */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-links li a {
+  font-size: 0.82rem;
+  color: #A0AAB2;
+  line-height: 2.2;
+  display: inline-block;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-links li a:hover {
+  color: #C9A96E;
+  transform: translateX(3px);
+}
+
+/* ── Column headings ── */
+.footer-heading {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #C9A96E;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ── Copyright bar ── */
 .footer-bottom {
   padding: 24px 0;
   text-align: center;
 }
 
 .footer-bottom p {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.04em;
 }
 
 /* ===================================
@@ -1821,6 +1880,12 @@ img {
    Responsive: Tablet (~1024px)
    =================================== */
 @media (max-width: 1024px) {
+  .nav-list {
+    gap: 10px;
+  }
+  .nav-link {
+    font-size: 0.7rem;
+  }
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1882,7 +1947,7 @@ img {
     display: flex;
   }
 
-  /* ── Drawer: 深绀色 + 金色 学術和風 ── */
+  /* ── Drawer: 白底 + 金色 学術和風 ── */
   .nav {
     position: fixed;
     top: 0;
@@ -1896,15 +1961,17 @@ img {
     padding: 0;
     background:
       linear-gradient(135deg, rgba(201,169,110,0.04) 0%, transparent 50%, rgba(201,169,110,0.03) 100%),
-      #0B1F3A;
+      #FAFAFA;
     border-left: 2px solid #C9A96E;
     transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
     z-index: 1050;
     pointer-events: auto;
     overflow-y: auto;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
     -ms-overflow-style: none;
     scrollbar-width: none;
     font-family: "Yu Mincho", "Shippori Mincho", "Noto Serif JP", serif;
@@ -1918,21 +1985,40 @@ img {
     right: 0;
   }
 
-  /* ── Drawer header: logo + close ── */
-  .nav-drawer-header {
+  /* ── Corner buttons: absolute positioned ── */
+  .nav-back-btn {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 100;
+    background: none;
+    border: none;
+    color: #0B1F3A;
+    cursor: pointer;
+    padding: 8px;
+    line-height: 1;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 24px 20px 16px 28px;
-    flex-shrink: 0;
-    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    justify-content: center;
+    transition: color 0.3s ease, transform 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
   }
 
+  .nav-back-btn:hover {
+    color: #C9A96E;
+    transform: translateX(-3px);
+  }
+
+  /* ── Drawer brand: centered below buttons ── */
   .nav-drawer-brand {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
+    padding-top: 72px;
+    padding-bottom: 20px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.4);
   }
 
   .nav-drawer-logo {
@@ -1940,8 +2026,8 @@ img {
     height: 48px;
     object-fit: contain;
     border-radius: 50%;
-    filter: sepia(1) saturate(2) hue-rotate(5deg) brightness(0.85);
-    opacity: 0.9;
+    filter: none;
+    opacity: 1;
   }
 
   .nav-drawer-brand-name {
@@ -1952,15 +2038,16 @@ img {
     font-weight: 500;
   }
 
-  .nav-close {
-    display: none;
-  }
-
   .nav-close-btn {
+    display: block;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 100;
     background: none;
     border: none;
     font-size: 1.5rem;
-    color: rgba(201, 169, 110, 0.5);
+    color: #0B1F3A;
     cursor: pointer;
     padding: 8px;
     line-height: 1;
@@ -1986,7 +2073,7 @@ img {
     opacity: 0;
     transform: translateX(20px);
     transition: opacity 0.35s ease, transform 0.35s ease;
-    border-bottom: 1px solid rgba(201, 169, 110, 0.12);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.4);
   }
   .nav-list > li:first-child {
     border-top: none;
@@ -2009,7 +2096,7 @@ img {
     font-family: "Yu Mincho", "Shippori Mincho", "Noto Serif JP", serif;
     font-size: 1rem;
     font-weight: 500;
-    color: #fff;
+    color: #0B1F3A;
     letter-spacing: 0.2em;
     display: block;
     padding: 18px 28px;
@@ -2040,7 +2127,7 @@ img {
     display: block;
     font-size: 0.58rem;
     font-weight: 400;
-    color: rgba(201, 169, 110, 0.4);
+    color: rgba(201, 169, 110, 0.7);
     text-transform: uppercase;
     letter-spacing: 0.18em;
     margin-top: 4px;
@@ -2072,7 +2159,7 @@ img {
     font-family: "Yu Mincho", "Shippori Mincho", serif;
     font-size: 0.88rem;
     padding: 10px 28px;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(11, 31, 58, 0.55);
     text-align: center;
     transition: color 0.3s ease, transform 0.3s ease;
   }
@@ -2086,23 +2173,24 @@ img {
   .nav-dropdown-heading {
     padding: 10px 28px 4px;
     font-size: 0.65rem;
-    color: rgba(201, 169, 110, 0.4);
+    color: rgba(201, 169, 110, 0.7);
     letter-spacing: 0.12em;
     text-align: center;
   }
 
   /* ── Drawer footer ── */
   .nav-drawer-footer {
+    display: block;
     margin-top: auto;
     padding: 20px 28px 28px;
-    border-top: 1px solid rgba(201, 169, 110, 0.15);
+    border-top: 1px solid rgba(201, 169, 110, 0.4);
     flex-shrink: 0;
     text-align: center;
   }
 
   .nav-drawer-footer p {
     font-size: 0.6rem;
-    color: rgba(201, 169, 110, 0.35);
+    color: rgba(11, 31, 58, 0.4);
     letter-spacing: 0.05em;
     line-height: 1.7;
     font-family: "Times New Roman", "Georgia", serif;
@@ -2173,15 +2261,22 @@ img {
     padding-bottom: 16px;
   }
 
-  .footer-inner {
-    flex-direction: column;
-    gap: 32px;
+  .footer-container {
+    padding: 40px 24px 0;
   }
 
-  .footer-nav ul {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px;
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    align-items: center;
+  }
+
+  .footer-links ul {
+    align-items: center;
   }
 
   .header-inner {

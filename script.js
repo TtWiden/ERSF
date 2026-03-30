@@ -12,16 +12,32 @@ document.addEventListener("DOMContentLoaded", function() {
   overlay.classList.add("nav-overlay");
   document.body.insertBefore(overlay, nav);
 
-  // ── Inject drawer header (logo + close) into nav ──
-  var closeDiv = document.createElement("div");
-  closeDiv.classList.add("nav-drawer-header");
-  closeDiv.innerHTML =
-    '<div class="nav-drawer-brand">' +
-      '<img class="nav-drawer-logo" src="logo2.png" alt="EARS">' +
-      '<span class="nav-drawer-brand-name">EARS</span>' +
-    '</div>' +
-    '<button class="nav-close-btn" aria-label="閉じる">&times;</button>';
-  nav.insertBefore(closeDiv, nav.firstChild);
+  // ── Inject back button (top-left corner) ──
+  var backBtn = document.createElement("button");
+  backBtn.className = "nav-back-btn";
+  backBtn.setAttribute("aria-label", "戻る");
+  backBtn.innerHTML =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>' +
+    '</svg>';
+  nav.insertBefore(backBtn, nav.firstChild);
+
+  // ── Inject close button (top-right corner) ──
+  var closeBtn = document.createElement("button");
+  closeBtn.className = "nav-close-btn";
+  closeBtn.setAttribute("aria-label", "閉じる");
+  closeBtn.innerHTML = "&times;";
+  nav.insertBefore(closeBtn, nav.firstChild);
+
+  // ── Inject drawer brand (logo + EARS, centered below buttons) ──
+  var brandDiv = document.createElement("div");
+  brandDiv.className = "nav-drawer-brand";
+  brandDiv.innerHTML =
+    '<img class="nav-drawer-logo" src="logo2.png" alt="EARS">' +
+    '<span class="nav-drawer-brand-name">EARS</span>';
+  // Insert brand after backBtn (before nav-list)
+  var navList = nav.querySelector(".nav-list");
+  nav.insertBefore(brandDiv, navList);
 
   // ── Inject English subtitles into nav-links (mobile only) ──
   var subtitleMap = {
@@ -88,7 +104,11 @@ document.addEventListener("DOMContentLoaded", function() {
     closeMenu();
   });
 
-  closeDiv.querySelector(".nav-close-btn").addEventListener("click", function() {
+  closeBtn.addEventListener("click", function() {
+    closeMenu();
+  });
+
+  backBtn.addEventListener("click", function() {
     closeMenu();
   });
 

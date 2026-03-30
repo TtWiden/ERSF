@@ -730,7 +730,7 @@ function injectLangSwitcherStyles() {
     ".lang-globe {" +
     "  position: relative;" +
     "  flex-shrink: 0;" +
-    "  margin-left: 12px;" +
+    "  margin-left: 32px;" +
     "}" +
     ".lang-globe-btn {" +
     "  background: none;" +
