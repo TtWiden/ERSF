@@ -670,21 +670,28 @@ function applyLanguage(lang) {
 }
 
 /**
- * Create and inject the language switcher
+ * Create and inject the language switcher (globe icon + dropdown)
  */
 function createLangSwitcher() {
   var headerInner = document.querySelector(".header-inner");
   if (!headerInner) return;
 
-  // Create switcher element
   var switcher = document.createElement("div");
-  switcher.className = "lang-switcher";
+  switcher.className = "lang-globe";
   switcher.innerHTML =
-    '<button class="lang-btn" data-lang="ja">日本語</button>' +
-    '<button class="lang-btn" data-lang="zh">中文</button>' +
-    '<button class="lang-btn" data-lang="en">English</button>';
+    '<button class="lang-globe-btn" aria-label="Language">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="12" cy="12" r="10"/>' +
+        '<path d="M2 12h20"/>' +
+        '<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/>' +
+      '</svg>' +
+    '</button>' +
+    '<ul class="lang-dropdown">' +
+      '<li><button class="lang-btn" data-lang="ja">日本語</button></li>' +
+      '<li><button class="lang-btn" data-lang="zh">中文</button></li>' +
+      '<li><button class="lang-btn" data-lang="en">English</button></li>' +
+    '</ul>';
 
-  // Insert after logo, before hamburger
   var hamburger = headerInner.querySelector(".hamburger");
   if (hamburger) {
     headerInner.insertBefore(switcher, hamburger);
@@ -692,53 +699,92 @@ function createLangSwitcher() {
     headerInner.appendChild(switcher);
   }
 
-  // Add click handlers
+  // Toggle dropdown on globe click
+  var globeBtn = switcher.querySelector(".lang-globe-btn");
+  var dropdown = switcher.querySelector(".lang-dropdown");
+
+  globeBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    dropdown.classList.toggle("open");
+  });
+
+  document.addEventListener("click", function () {
+    dropdown.classList.remove("open");
+  });
+
   var buttons = switcher.querySelectorAll(".lang-btn");
   for (var i = 0; i < buttons.length; i++) {
     buttons[i].addEventListener("click", function () {
       applyLanguage(this.getAttribute("data-lang"));
+      dropdown.classList.remove("open");
     });
   }
 }
 
 /**
- * Inject default styles for the language switcher
+ * Inject styles for the globe language switcher
  */
 function injectLangSwitcherStyles() {
   var style = document.createElement("style");
   style.textContent =
-    ".lang-switcher {" +
+    ".lang-globe {" +
+    "  position: relative;" +
+    "  flex-shrink: 0;" +
+    "  margin-left: 12px;" +
+    "}" +
+    ".lang-globe-btn {" +
+    "  background: none;" +
+    "  border: none;" +
+    "  cursor: pointer;" +
+    "  color: #666;" +
+    "  padding: 6px;" +
     "  display: flex;" +
     "  align-items: center;" +
-    "  gap: 4px;" +
-    "  flex-shrink: 0;" +
+    "  justify-content: center;" +
+    "  border-radius: 50%;" +
+    "  transition: color 0.2s, background 0.2s;" +
     "}" +
+    ".lang-globe-btn:hover {" +
+    "  color: #00509e;" +
+    "  background: rgba(0,80,158,0.06);" +
+    "}" +
+    ".lang-dropdown {" +
+    "  display: none;" +
+    "  position: absolute;" +
+    "  top: 100%;" +
+    "  right: 0;" +
+    "  margin-top: 6px;" +
+    "  background: #fff;" +
+    "  border: 1px solid #e0e8f0;" +
+    "  border-radius: 8px;" +
+    "  box-shadow: 0 8px 24px rgba(0,0,0,0.12);" +
+    "  padding: 4px 0;" +
+    "  min-width: 120px;" +
+    "  z-index: 1100;" +
+    "  list-style: none;" +
+    "}" +
+    ".lang-dropdown.open { display: block; }" +
     ".lang-btn {" +
+    "  display: block;" +
+    "  width: 100%;" +
     "  background: none;" +
-    "  border: 1px solid rgba(0,0,0,0.15);" +
-    "  border-radius: 4px;" +
-    "  padding: 3px 8px;" +
-    "  font-size: 12px;" +
+    "  border: none;" +
+    "  padding: 8px 16px;" +
+    "  font-size: 0.8rem;" +
     "  cursor: pointer;" +
     "  color: #555;" +
-    "  transition: all 0.2s ease;" +
-    "  white-space: nowrap;" +
+    "  text-align: left;" +
+    "  transition: background 0.15s, color 0.15s;" +
     "  font-family: inherit;" +
-    "  line-height: 1.4;" +
+    "  white-space: nowrap;" +
     "}" +
     ".lang-btn:hover {" +
-    "  background: rgba(0,0,0,0.05);" +
-    "  color: #222;" +
+    "  background: #f0f4f8;" +
+    "  color: #00509e;" +
     "}" +
     ".lang-btn.active {" +
-    "  background: #00509e;" +
-    "  color: #fff;" +
-    "  border-color: #00509e;" +
-    "}" +
-    "@media (max-width: 768px) {" +
-    "  .lang-switcher {" +
-    "    justify-content: center;" +
-    "  }" +
+    "  color: #00509e;" +
+    "  font-weight: 700;" +
     "}";
   document.head.appendChild(style);
 }

@@ -12,6 +12,44 @@ document.addEventListener("DOMContentLoaded", function() {
   overlay.classList.add("nav-overlay");
   document.body.insertBefore(overlay, nav);
 
+  // ── Inject drawer header (logo + close) into nav ──
+  var closeDiv = document.createElement("div");
+  closeDiv.classList.add("nav-drawer-header");
+  closeDiv.innerHTML =
+    '<div class="nav-drawer-brand">' +
+      '<img class="nav-drawer-logo" src="logo2.png" alt="EARS">' +
+      '<span class="nav-drawer-brand-name">EARS</span>' +
+    '</div>' +
+    '<button class="nav-close-btn" aria-label="閉じる">&times;</button>';
+  nav.insertBefore(closeDiv, nav.firstChild);
+
+  // ── Inject English subtitles into nav-links (mobile only) ──
+  var subtitleMap = {
+    "nav.home":       "TOP PAGE",
+    "nav.about":      "ABOUT US",
+    "nav.whitepaper": "WHITE PAPER",
+    "nav.services":   "COURSES & EVENTS",
+    "nav.research":   "RESEARCH & DIALOGUE",
+    "nav.scholarship":"SCHOLARSHIP",
+    "nav.news":       "NEWS & PROGRAMS"
+  };
+
+  nav.querySelectorAll(".nav-link[data-i18n]").forEach(function(link) {
+    var key = link.getAttribute("data-i18n");
+    if (subtitleMap[key]) {
+      var sub = document.createElement("span");
+      sub.classList.add("menu-subtext");
+      sub.textContent = subtitleMap[key];
+      link.appendChild(sub);
+    }
+  });
+
+  // ── Inject drawer footer ──
+  var drawerFooter = document.createElement("div");
+  drawerFooter.classList.add("nav-drawer-footer");
+  drawerFooter.innerHTML = '<p>一般財団法人教育研究支援機構<br>Education Research Support Foundation<br>info@ears2023.org</p>';
+  nav.appendChild(drawerFooter);
+
   // ── Hamburger menu toggle ──
   function openMenu() {
     hamburger.classList.add("active");
@@ -47,6 +85,10 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
   overlay.addEventListener("click", function() {
+    closeMenu();
+  });
+
+  closeDiv.querySelector(".nav-close-btn").addEventListener("click", function() {
     closeMenu();
   });
 
@@ -139,4 +181,232 @@ document.addEventListener("DOMContentLoaded", function() {
   } else {
     fadeElements.forEach(function(el) { el.classList.add("visible"); });
   }
+
+  /* ── Generic Accordion (whitepaper + programs) ── */
+  document.querySelectorAll(".wp-acc-header, .prog-header").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      var body = btn.nextElementSibling;
+
+      if (expanded) {
+        body.style.maxHeight = null;
+        btn.setAttribute("aria-expanded", "false");
+      } else {
+        body.style.maxHeight = body.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 });
+
+/* ===================================
+   いちごちゃん Chat Widget — 9 Images
+   =================================== */
+
+/* 9 image files */
+var ICHIGO_IMG = {
+  welcome:   "jwelcome.png",
+  happy:     "jhappy.png",
+  answer:    "janswer.png",
+  loading:   "jloading.png",
+  surprise:  "jsurprise.png",
+  warning:   "jwarning.png",
+  celebrate: "jcelebrate.png",
+  comeon:    "jcomeon.png",
+  bye:       "jbye.png"
+};
+
+/* Toggle chat panel */
+function toggleIchigoChat() {
+  var panel = document.getElementById("ichigoPanel");
+  panel.classList.toggle("active");
+  document.body.classList.toggle("chat-open", panel.classList.contains("active"));
+}
+
+/* Set floating button avatar */
+function setIchigoFace(state) {
+  var img = document.getElementById("ichigoBtnFace");
+  if (img && ICHIGO_IMG[state]) img.src = ICHIGO_IMG[state];
+}
+
+/* Create avatar img for chat messages */
+function makeAvatarHtml(state) {
+  return '<img src="' + (ICHIGO_IMG[state] || ICHIGO_IMG.welcome) + '" alt="" class="ichigo-msg-avatar">';
+}
+
+/* Escape HTML */
+function escapeHtml(str) {
+  var div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* Send user message */
+function sendIchigoMsg() {
+  var input = document.getElementById("ichigoChatInput");
+  var text = input.value.trim();
+  if (!text) return;
+
+  var body = document.getElementById("ichigoChatBody");
+
+  /* User message */
+  var userMsg = document.createElement("div");
+  userMsg.className = "ichigo-msg ichigo-msg--user";
+  userMsg.innerHTML = '<div class="ichigo-bubble">' + escapeHtml(text) + '</div>';
+  body.appendChild(userMsg);
+  input.value = "";
+  body.scrollTop = body.scrollHeight;
+
+  /* Floating button → loading */
+  setIchigoFace("loading");
+
+  /* Typing indicator */
+  var typing = document.createElement("div");
+  typing.className = "ichigo-msg ichigo-msg--ai ichigo-typing";
+  typing.id = "ichigoTyping";
+  typing.innerHTML =
+    makeAvatarHtml("loading") +
+    '<div class="ichigo-bubble">' +
+      '<span class="ichigo-typing-dot"></span>' +
+      '<span class="ichigo-typing-dot"></span>' +
+      '<span class="ichigo-typing-dot"></span>' +
+    '</div>';
+  body.appendChild(typing);
+  body.scrollTop = body.scrollHeight;
+
+  /* Get reply */
+  var reply = getIchigoReply(text);
+
+  setTimeout(function() {
+    var t = document.getElementById("ichigoTyping");
+    if (t) t.remove();
+
+    var face = reply.face || "answer";
+    setIchigoFace(face);
+
+    var aiMsg = document.createElement("div");
+    aiMsg.className = "ichigo-msg ichigo-msg--ai";
+    aiMsg.innerHTML = makeAvatarHtml(face) +
+      '<div class="ichigo-bubble">' + reply.text + '</div>';
+    body.appendChild(aiMsg);
+    body.scrollTop = body.scrollHeight;
+
+    /* Reset after 3s */
+    setTimeout(function() { setIchigoFace("welcome"); }, 3000);
+  }, 1200 + Math.random() * 800);
+}
+
+/* ── Offline reply logic (replace with API later) ── */
+function getIchigoReply(text) {
+  var t = text.toLowerCase();
+
+  /* 奨学金 */
+  if (t.indexOf("奨学金") !== -1 || t.indexOf("scholarship") !== -1) {
+    return {
+      face: "answer",
+      text: "奨学金についてですにゃ！🍓 当財団では、学ぶ姿勢と考え続ける力を大切にする奨学金制度を運営していますみゃ。詳しくは<a href='scholarship.html'>奨学金ページ</a>をご覧くださいにゃ！"
+    };
+  }
+
+  /* プログラム・講座 */
+  if (t.indexOf("プログラム") !== -1 || t.indexOf("dx") !== -1 || t.indexOf("講座") !== -1 || t.indexOf("研修") !== -1) {
+    return {
+      face: "answer",
+      text: "研修プログラムについてですにゃ！当財団では3つのプログラムを提供していますみゃ：<br>・<a href='dx-program.html'>DX推進リーダー育成</a><br>・<a href='ai-dx-academy.html'>AI-DX Academy</a><br>・<a href='realestate-dx.html'>不動産業AI-DX戦略</a><br>気になるものをクリックしてみゃ！"
+    };
+  }
+
+  /* 白皮書 */
+  if (t.indexOf("白皮書") !== -1 || t.indexOf("whitepaper") !== -1 || t.indexOf("ホワイトペーパー") !== -1) {
+    return {
+      face: "answer",
+      text: "白皮書はAIと仮想通貨を社会・教育の視点から整理した文書ですにゃ。<a href='whitepaper.html'>こちら</a>から読めますみゃ！"
+    };
+  }
+
+  /* 広報誌 */
+  if (t.indexOf("萱") !== -1 || t.indexOf("かや") !== -1 || t.indexOf("広報") !== -1 || t.indexOf("kaya") !== -1) {
+    return {
+      face: "celebrate",
+      text: "広報誌『萱（かや）』ですにゃ！🍓 思想や学びの断片を、やわらかな言葉で届ける冊子ですみゃ。<a href='kaya.html'>こちら</a>で読めますにゃ！"
+    };
+  }
+
+  /* イベント・セミナー */
+  if (t.indexOf("イベント") !== -1 || t.indexOf("セミナー") !== -1 || t.indexOf("ワークショップ") !== -1 || t.indexOf("迎新") !== -1) {
+    return {
+      face: "celebrate",
+      text: "イベント情報は<a href='services.html#events'>講習・イベントページ</a>にまとめていますにゃ！セミナーやワークショップの情報をチェックしてみゃ！🎉"
+    };
+  }
+
+  /* 挨拶 */
+  if (t.indexOf("こんにちは") !== -1 || t.indexOf("hello") !== -1 || t.indexOf("hi") !== -1 || t.indexOf("你好") !== -1 || t.indexOf("はじめまして") !== -1) {
+    return {
+      face: "welcome",
+      text: "こんにちはにゃ！🍓 いちごちゃんですみゃ。何でも聞いてくださいにゃ！"
+    };
+  }
+
+  /* お別れ */
+  if (t.indexOf("ばいばい") !== -1 || t.indexOf("さようなら") !== -1 || t.indexOf("bye") !== -1 || t.indexOf("またね") !== -1) {
+    return {
+      face: "bye",
+      text: "ばいばいにゃ〜！🍓✨ またいつでも来てくださいみゃ！いちごちゃんはいつでもここにいるにゃ！"
+    };
+  }
+
+  /* 感謝 */
+  if (t.indexOf("ありがとう") !== -1 || t.indexOf("thank") !== -1 || t.indexOf("谢谢") !== -1) {
+    return {
+      face: "happy",
+      text: "えへへ、お役に立てて嬉しいにゃ！🍓✨ いつでも聞いてくださいみゃ！"
+    };
+  }
+
+  /* 驚き */
+  if (t.indexOf("すごい") !== -1 || t.indexOf("まじ") !== -1 || t.indexOf("本当") !== -1 || t.indexOf("えっ") !== -1) {
+    return {
+      face: "surprise",
+      text: "えっ！？ ほんとですかにゃ！🍓 それはびっくりですみゃ！"
+    };
+  }
+
+  /* 励まし・不安 */
+  if (t.indexOf("頑張") !== -1 || t.indexOf("不安") !== -1 || t.indexOf("心配") !== -1 || t.indexOf("大丈夫") !== -1 || t.indexOf("つらい") !== -1) {
+    return {
+      face: "comeon",
+      text: "大丈夫ですにゃ！🍓✨ あなたは一人じゃないみゃ。いちごちゃんはいつでも応援していますにゃ！がんばれがんばれ〜みゃ！"
+    };
+  }
+
+  /* 困りごと・わからない */
+  if (t.indexOf("わからない") !== -1 || t.indexOf("困っ") !== -1 || t.indexOf("難し") !== -1 || t.indexOf("できない") !== -1) {
+    return {
+      face: "warning",
+      text: "むむ…大変ですにゃ💦 一緒に考えるみゃ！もう少し詳しく教えてくれたら、もっとお手伝いできるかもですにゃ！"
+    };
+  }
+
+  /* 注意・警告・詐欺 */
+  if (t.indexOf("注意") !== -1 || t.indexOf("危険") !== -1 || t.indexOf("気をつけ") !== -1 || t.indexOf("詐欺") !== -1 || t.indexOf("締切") !== -1 || t.indexOf("deadline") !== -1) {
+    return {
+      face: "warning",
+      text: "⚠️ 気をつけてくださいにゃ！いちごちゃんからのお願いですみゃ。怪しいと思ったら、信頼できる大人に相談してほしいにゃ！"
+    };
+  }
+
+  /* 財団について */
+  if (t.indexOf("財団") !== -1 || t.indexOf("機構") !== -1 || t.indexOf("about") !== -1) {
+    return {
+      face: "answer",
+      text: "一般財団法人 教育研究支援機構は、社会が次に必要とする価値を教育として形にする団体ですにゃ。<a href='about.html'>詳しくはこちら</a>をご覧くださいみゃ！"
+    };
+  }
+
+  /* デフォルト */
+  return {
+    face: "loading",
+    text: "うーん、いい質問ですにゃ！🍓 いちごちゃんはまだ勉強中ですみゃ。もう少し詳しく教えてくれたら、もっとお手伝いできるかもですにゃ！"
+  };
+}

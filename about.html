@@ -15,7 +15,7 @@
   <!-- ========== Header ========== -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="index.html" class="logo">
+      <a href="index.html" class="logo"><img src="logo2.png" alt="EARS" class="logo-icon">
         <span class="logo-main" data-i18n="footer.org_name">一般財団法人教育研究支援機構</span>
         <span class="logo-sub">Education Research Support Foundation</span>
       </a>
@@ -26,23 +26,29 @@
             <a href="about.html" class="nav-link" data-i18n="nav.about">私たちについて</a>
             <ul class="nav-dropdown">
               <li><a href="about.html#philosophy" data-i18n="nav.philosophy">理念·思想</a></li>
-              <li><a href="index.html#message" data-i18n="nav.message">理事長メッセージ</a></li>
+              <li><a href="about.html#message" data-i18n="nav.message">理事長メッセージ</a></li>
               <li><a href="about.html#shared" data-i18n="nav.shared">思想共有</a></li>
             </ul>
           </li>
-          <li><a href="whitepaper.html" class="nav-link" data-i18n="nav.whitepaper">白皮書</a></li>
-          <li><a href="services.html" class="nav-link" data-i18n="nav.services">講習・イベント</a></li>
-          <li><a href="research.html" class="nav-link" data-i18n="nav.research">研究・対話テーマ</a></li>
-          <li><a href="scholarship.html" class="nav-link" data-i18n="nav.scholarship">奨学金</a></li>
           <li class="nav-has-dropdown">
-            <a href="#" class="nav-link" data-i18n="nav.news">お知らせ</a>
+            <a href="services.html" class="nav-link">教育・プログラム</a>
             <ul class="nav-dropdown">
-              <li class="nav-dropdown-heading" data-i18n="nav.programs">プログラム</li>
-              <li><a href="dx-program.html" data-i18n="nav.dx_program">DX推進リーダー育成プログラム</a></li>
+              <li><a href="services.html">事業内容</a></li>
+              <li><a href="dx-program.html">DX推進リーダー育成</a></li>
               <li><a href="ai-dx-academy.html">AI-DX Academy</a></li>
-              <li><a href="realestate-dx.html" data-i18n="nav.realestate_dx">不動産業AI-DX戦略プログラム</a></li>
+              <li><a href="realestate-dx.html">不動産業AI-DX戦略</a></li>
             </ul>
           </li>
+          <li class="nav-has-dropdown">
+            <a href="research.html" class="nav-link">研究・出版</a>
+            <ul class="nav-dropdown">
+              <li><a href="research.html">研究・対話テーマ</a></li>
+              <li><a href="whitepaper.html">白皮書</a></li>
+              <li><a href="kaya.html">広報誌『萱』</a></li>
+            </ul>
+          </li>
+          <li><a href="scholarship.html" class="nav-link" data-i18n="nav.scholarship">奨学金</a></li>
+          <li><a href="services.html#events" class="nav-link">お知らせ</a></li>
         </ul>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
@@ -75,6 +81,26 @@
         <p class="about-statement-body" data-i18n-html="about.purpose_body">私たちは、<br>社会が次に必要とする価値を、<br>まだ言葉にならないうちに見つけ、<br>教育という形で先に社会へ差し出す場所です。</p>
         <div class="about-statement-contrast">
           <p data-i18n-html="about.purpose_contrast">学校が「過去から続く知識」を伝える場だとすれば、<br>私たちは<strong>「未来から逆算した問い」を扱う場</strong>です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 理事長メッセージ ========== -->
+  <section class="section" id="message" style="background: #f7f9fc;">
+    <div class="container">
+      <div class="section-header fade-in">
+        <p class="section-label">Message</p>
+        <h2 class="section-title" data-i18n="index.message_title">理事長メッセージ</h2>
+      </div>
+      <div class="message-block fade-in">
+        <div class="message-body">
+          <p data-i18n="index.message_p1">社会は今、AIやデジタル技術、経済の変化によって、便利さと同時に多くの不安や問いを抱えています。</p>
+          <p data-i18n="index.message_p2">こうした時代において大切なのは、すぐに答えを出すことではなく、立ち止まり、考え続ける力を失わないことだと、私は考えています。</p>
+          <p data-i18n="index.message_p3">一般財団法人 教育研究支援機構は、知識を一方的に教える場所ではありません。社会が次に必要とする価値を見つめ、問いを共有し、対話を通じて考えるための場です。</p>
+          <p data-i18n="index.message_p4">AIや仮想通貨といった新しい技術も、私たちにとっては目的ではなく、人間や社会の在り方を考えるための素材にすぎません。その背景にある価値観や判断、責任に目を向けることこそが、教育の役割だと考えています。</p>
+          <p data-i18n="index.message_p5">この場が、国籍や立場を越えて、静かに学び、考え、対話するための小さな拠り所となることを願っています。</p>
+          <p class="message-sign" data-i18n-html="index.message_sign">一般財団法人 教育研究支援機構<br>理事長</p>
         </div>
       </div>
     </div>
@@ -291,6 +317,35 @@
       </div>
     </div>
   </footer>
+
+  <!-- いちごちゃん AI Chat Widget -->
+  <div class="ichigo-widget-btn" id="ichigoBtn" onclick="toggleIchigoChat()">
+    <img src="jwelcome.png" alt="いちごちゃん" class="ichigo-btn-img ichigo-btn-normal" id="ichigoBtnFace">
+    <img src="jhappy.png" alt="" class="ichigo-btn-img ichigo-btn-hover">
+    <span class="ichigo-tooltip">進学の悩み、聞いてあげるにゃ🍓</span>
+  </div>
+  <div class="ichigo-chat-panel" id="ichigoPanel">
+    <div class="ichigo-chat-header">
+      <div class="ichigo-header-info">
+        <img src="janswer.png" alt="" class="ichigo-header-avatar">
+        <div>
+          <span class="ichigo-header-title">いちごちゃん</span>
+          <span class="ichigo-header-status">● オンライン</span>
+        </div>
+      </div>
+      <button class="ichigo-close-btn" onclick="toggleIchigoChat()">×</button>
+    </div>
+    <div class="ichigo-chat-body" id="ichigoChatBody">
+      <div class="ichigo-msg ichigo-msg--ai">
+        <img src="jwelcome.png" alt="" class="ichigo-msg-avatar">
+        <div class="ichigo-bubble">こんにちはにゃ！🍓 教育研究支援機構のいちごちゃんですみゃ。何かお手伝いできることはあるにゃ？</div>
+      </div>
+    </div>
+    <div class="ichigo-chat-footer">
+      <input type="text" id="ichigoChatInput" placeholder="メッセージを入力..." onkeydown="if(event.key==='Enter')sendIchigoMsg()">
+      <button class="ichigo-send-btn" onclick="sendIchigoMsg()">送信</button>
+    </div>
+  </div>
 
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js?v=20260209b"></script>
   <script src="i18n.js"></script>

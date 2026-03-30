@@ -1,3 +1,6 @@
+/* Shippori Mincho for mobile drawer (academic style) */
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap');
+
 /* ===================================
    Reset & Base
    =================================== */
@@ -63,47 +66,61 @@ img {
 }
 
 .header-inner {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 40px;
+  height: 56px;
 }
 
 .logo {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  display: grid;
+  grid-template-columns: 32px auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 0;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  grid-row: 1 / 3;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
 }
 
 .logo-main {
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: #00509e;
   letter-spacing: 0.05em;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 .logo-sub {
-  font-size: 0.625rem;
+  font-size: 0.55rem;
   color: #888;
   letter-spacing: 0.08em;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
-/* Nav - moved outside header via JS to avoid stacking context issues */
+/* Nav - fixed bar, same line as header */
 .nav {
   position: fixed;
-  top: 40px;
+  top: 0;
   left: 0;
   right: 0;
-  height: 36px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
   z-index: 1050;
@@ -112,18 +129,19 @@ img {
 
 .nav-list {
   display: flex;
-  gap: 24px;
+  gap: 18px;
   pointer-events: auto;
   align-items: center;
 }
 
 .nav-link {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: #333;
   position: relative;
   padding: 4px 0;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -189,6 +207,14 @@ img {
   font-weight: 700;
   color: #00509e;
   letter-spacing: 0.05em;
+}
+
+/* Mobile-only elements: hide on desktop */
+.nav-close,
+.nav-drawer-header,
+.menu-subtext,
+.nav-drawer-footer {
+  display: none;
 }
 
 /* Hamburger */
@@ -900,6 +926,152 @@ img {
   background: #fff;
 }
 
+.programs--compact.section {
+  padding: 40px 0;
+}
+.programs--compact .section-header--sm {
+  margin-bottom: 16px;
+}
+.section-header--sm .section-label {
+  font-size: 0.65rem;
+}
+.section-header--sm .section-title {
+  font-size: 1.2rem;
+}
+
+/* Compact accordion programs */
+.programs-compact {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.prog-item {
+  border-bottom: 1px solid #e5e7eb;
+}
+.prog-item:first-child {
+  border-top: 1px solid #e5e7eb;
+}
+
+.prog-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+.prog-header:hover {
+  background: #f7f9fc;
+}
+
+.prog-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  background: #e05050;
+  padding: 2px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.prog-name {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.prog-toggle {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.prog-toggle::before,
+.prog-toggle::after {
+  content: "";
+  position: absolute;
+  background: #999;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.prog-toggle::before {
+  top: 50%;
+  left: 3px;
+  right: 3px;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+.prog-toggle::after {
+  left: 50%;
+  top: 3px;
+  bottom: 3px;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+.prog-header[aria-expanded="true"] .prog-toggle::after {
+  transform: translateX(-50%) rotate(90deg);
+  opacity: 0;
+}
+
+.prog-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.prog-body-inner {
+  padding: 0 8px 20px 8px;
+}
+.prog-body-inner p {
+  font-size: 0.875rem;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.prog-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #00509e;
+  text-decoration: none;
+}
+.prog-link:hover {
+  text-decoration: underline;
+}
+
+.svc-event-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.svc-event-list li {
+  font-size: 0.875rem;
+  color: #444;
+  line-height: 1.8;
+  padding-left: 16px;
+  position: relative;
+}
+.svc-event-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C9A96E;
+}
+
+/* Legacy grid kept for subpages if needed */
 .programs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -971,7 +1143,7 @@ img {
    Page Hero (subpages)
    =================================== */
 .page-hero {
-  padding-top: 76px;
+  padding-top: 56px;
   background: linear-gradient(135deg, #00509e 0%, #003366 100%);
 }
 
@@ -1710,30 +1882,94 @@ img {
     display: flex;
   }
 
+  /* ── Drawer: 深绀色 + 金色 学術和風 ── */
   .nav {
     position: fixed;
     top: 0;
     left: auto;
-    right: -280px;
-    width: 280px;
+    right: -85vw;
+    width: 85vw;
+    max-width: 360px;
     height: 100vh;
     height: 100dvh;
-    max-width: none;
     margin: 0;
-    padding: 72px 0 32px;
-    background: #fff;
-    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
-    transition: right 0.3s ease;
+    padding: 0;
+    background:
+      linear-gradient(135deg, rgba(201,169,110,0.04) 0%, transparent 50%, rgba(201,169,110,0.03) 100%),
+      #0B1F3A;
+    border-left: 2px solid #C9A96E;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    flex-direction: column;
     z-index: 1050;
     pointer-events: auto;
     overflow-y: auto;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    font-family: "Yu Mincho", "Shippori Mincho", "Noto Serif JP", serif;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav.open {
     right: 0;
+  }
+
+  /* ── Drawer header: logo + close ── */
+  .nav-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 20px 16px 28px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+  }
+
+  .nav-drawer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-drawer-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: sepia(1) saturate(2) hue-rotate(5deg) brightness(0.85);
+    opacity: 0.9;
+  }
+
+  .nav-drawer-brand-name {
+    font-family: "Yu Mincho", "Shippori Mincho", serif;
+    font-size: 0.6rem;
+    color: #C9A96E;
+    letter-spacing: 0.3em;
+    font-weight: 500;
+  }
+
+  .nav-close {
+    display: none;
+  }
+
+  .nav-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: rgba(201, 169, 110, 0.5);
+    cursor: pointer;
+    padding: 8px;
+    line-height: 1;
+    transition: color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-close-btn:hover {
+    color: #C9A96E;
   }
 
   .nav-list {
@@ -1742,17 +1978,77 @@ img {
     text-align: center;
     pointer-events: auto;
     width: 100%;
+    padding: 20px 0 24px;
   }
 
+  /* ── Staggered entrance ── */
+  .nav-list > li {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.12);
+  }
+  .nav-list > li:first-child {
+    border-top: none;
+  }
+
+  .nav.open .nav-list > li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .nav.open .nav-list > li:nth-child(1) { transition-delay: 0.05s; }
+  .nav.open .nav-list > li:nth-child(2) { transition-delay: 0.10s; }
+  .nav.open .nav-list > li:nth-child(3) { transition-delay: 0.15s; }
+  .nav.open .nav-list > li:nth-child(4) { transition-delay: 0.20s; }
+  .nav.open .nav-list > li:nth-child(5) { transition-delay: 0.25s; }
+  .nav.open .nav-list > li:nth-child(6) { transition-delay: 0.30s; }
+  .nav.open .nav-list > li:nth-child(7) { transition-delay: 0.35s; }
+
   .nav-link {
-    font-size: 1.1rem;
+    font-family: "Yu Mincho", "Shippori Mincho", "Noto Serif JP", serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.2em;
     display: block;
-    padding: 12px 24px;
+    padding: 18px 28px;
     cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease, transform 0.3s ease;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Mobile dropdown: disable desktop hover, use JS .open only */
+  /* Hover: gold + slide right */
+  .nav-link::before {
+    display: none;
+  }
+
+  .nav-link:hover,
+  .nav-link:active {
+    color: #C9A96E;
+    transform: translateX(5px);
+  }
+
+  /* Desktop underline: disable on mobile */
+  .nav-link::after {
+    display: none;
+  }
+
+  /* ── English subtitle ── */
+  .menu-subtext {
+    display: block;
+    font-size: 0.58rem;
+    font-weight: 400;
+    color: rgba(201, 169, 110, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-top: 4px;
+    pointer-events: none;
+    font-family: "Times New Roman", "Georgia", serif;
+  }
+
+  /* Mobile dropdown */
   .nav-has-dropdown:hover .nav-dropdown {
     display: none;
   }
@@ -1773,19 +2069,43 @@ img {
   }
 
   .nav-dropdown li a {
-    font-size: 0.95rem;
-    padding: 8px 24px;
-    color: #555;
+    font-family: "Yu Mincho", "Shippori Mincho", serif;
+    font-size: 0.88rem;
+    padding: 10px 28px;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    transition: color 0.3s ease, transform 0.3s ease;
   }
 
   .nav-dropdown li a:hover {
     background: transparent;
-    color: #00509e;
+    color: #C9A96E;
+    transform: translateX(5px);
   }
 
   .nav-dropdown-heading {
-    padding: 8px 24px 2px;
-    font-size: 0.8rem;
+    padding: 10px 28px 4px;
+    font-size: 0.65rem;
+    color: rgba(201, 169, 110, 0.4);
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  /* ── Drawer footer ── */
+  .nav-drawer-footer {
+    margin-top: auto;
+    padding: 20px 28px 28px;
+    border-top: 1px solid rgba(201, 169, 110, 0.15);
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .nav-drawer-footer p {
+    font-size: 0.6rem;
+    color: rgba(201, 169, 110, 0.35);
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+    font-family: "Times New Roman", "Georgia", serif;
   }
 
   .hero {
@@ -1928,17 +2248,439 @@ img {
   }
 }
 
-/* Mobile nav overlay */
+/* Mobile nav overlay — frosted glass */
 .nav-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 1040;
+  transition: opacity 0.3s ease;
 }
 
 .nav-overlay.active {
   display: block;
+}
+
+/* ===================================
+   Whitepaper Cover (封面)
+   =================================== */
+.wp-cover {
+  position: relative;
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 32px;
+  overflow: hidden;
+}
+
+/* Gold double-line frame */
+.wp-cover-frame {
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  right: 36px;
+  bottom: 36px;
+  border: 2px solid #C9A96E;
+  pointer-events: none;
+}
+.wp-cover-frame::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border: 1px solid #C9A96E;
+}
+
+/* Gold ornamental corners — arabesque / filigree motif */
+.wp-cover-corner {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+.wp-cover-corner::before,
+.wp-cover-corner::after {
+  content: "";
+  position: absolute;
+}
+/* SVG arabesque corner pattern */
+.wp-cover-corner--tl { top: 20px; left: 20px; }
+.wp-cover-corner--tr { top: 20px; right: 20px; transform: scaleX(-1); }
+.wp-cover-corner--bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+.wp-cover-corner--br { bottom: 20px; right: 20px; transform: scale(-1, -1); }
+
+.wp-cover-corner::before {
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 80px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none'%3E%3Cpath d='M4 4 C4 4 4 40 4 40 C4 50 8 56 20 60 C28 63 36 64 40 76' stroke='%23C9A96E' stroke-width='1.5' fill='none'/%3E%3Cpath d='M12 4 C12 4 12 32 12 32 C12 40 16 46 26 50 C32 52 38 56 40 64' stroke='%23C9A96E' stroke-width='1' fill='none' opacity='0.7'/%3E%3Cpath d='M4 12 C4 12 20 12 20 12 C28 12 34 16 38 26 C40 30 40 36 40 40' stroke='%23C9A96E' stroke-width='1' fill='none' opacity='0.7'/%3E%3Cpath d='M4 4 C12 4 18 8 22 14 C26 20 28 28 40 40' stroke='%23C9A96E' stroke-width='1' fill='none' opacity='0.5'/%3E%3Ccircle cx='4' cy='4' r='2.5' fill='%23C9A96E'/%3E%3Ccircle cx='22' cy='22' r='1.5' fill='%23C9A96E' opacity='0.6'/%3E%3Ccircle cx='10' cy='30' r='1' fill='%23C9A96E' opacity='0.4'/%3E%3Ccircle cx='30' cy='10' r='1' fill='%23C9A96E' opacity='0.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+}
+
+/* Top/bottom center ornaments */
+.wp-cover::before,
+.wp-cover::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='24' fill='none'%3E%3Cpath d='M10 12 C30 4 50 4 70 12 C78 15 82 15 90 12 C98 9 102 9 110 12 C130 20 150 20 170 12' stroke='%23C9A96E' stroke-width='1' fill='none'/%3E%3Cpath d='M30 12 C50 6 60 6 70 12' stroke='%23C9A96E' stroke-width='0.8' fill='none' opacity='0.5'/%3E%3Cpath d='M110 12 C120 18 130 18 150 12' stroke='%23C9A96E' stroke-width='0.8' fill='none' opacity='0.5'/%3E%3Ccircle cx='90' cy='12' r='2' fill='%23C9A96E'/%3E%3Ccircle cx='70' cy='12' r='1.2' fill='%23C9A96E' opacity='0.6'/%3E%3Ccircle cx='110' cy='12' r='1.2' fill='%23C9A96E' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.wp-cover::before { top: 50px; }
+.wp-cover::after { bottom: 50px; transform: translateX(-50%) scaleY(-1); }
+
+.wp-cover-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 700px;
+  width: 100%;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.wp-cover-top,
+.wp-cover-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.wp-cover-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 30px;
+}
+
+.wp-cover-label {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  color: #C9A96E;
+  text-transform: uppercase;
+}
+
+.wp-cover-line {
+  width: 60px;
+  height: 1px;
+  background: #C9A96E;
+  margin-top: 20px;
+}
+
+.wp-cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.wp-cover-title {
+  font-family: "Shippori Mincho", "Yu Mincho", "游明朝", serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #0B1F3A;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.wp-cover-title-en {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-size: 0.9rem;
+  color: #C9A96E;
+  letter-spacing: 0.15em;
+  font-style: italic;
+}
+
+.wp-cover-subtitle {
+  font-family: "Shippori Mincho", "Yu Mincho", "游明朝", serif;
+  font-size: 1rem;
+  color: rgba(11, 31, 58, 0.55);
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.wp-cover-org {
+  font-family: "Shippori Mincho", "Yu Mincho", "游明朝", serif;
+  font-size: 0.95rem;
+  color: #0B1F3A;
+  letter-spacing: 0.12em;
+}
+
+.wp-cover-org-en {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-size: 0.75rem;
+  color: rgba(11, 31, 58, 0.5);
+  letter-spacing: 0.1em;
+}
+
+.wp-cover-year {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-size: 0.85rem;
+  color: #C9A96E;
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+/* Scroll indicator */
+.wp-cover-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(11, 31, 58, 0.3);
+  text-decoration: none;
+  font-family: "Times New Roman", serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  transition: color 0.3s ease;
+  animation: wp-cover-bounce 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+.wp-cover-scroll:hover {
+  color: #C9A96E;
+}
+
+@keyframes wp-cover-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* Cover responsive */
+@media (max-width: 768px) {
+  .wp-cover {
+    padding: 48px 24px;
+  }
+  .wp-cover-frame {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+  .wp-cover-corner { width: 60px; height: 60px; }
+  .wp-cover-corner--tl { top: 10px; left: 10px; }
+  .wp-cover-corner--tr { top: 10px; right: 10px; }
+  .wp-cover-corner--bl { bottom: 10px; left: 10px; }
+  .wp-cover-corner--br { bottom: 10px; right: 10px; }
+  .wp-cover::before { top: 30px; }
+  .wp-cover::after { bottom: 30px; }
+  .wp-cover-title {
+    font-size: 1.8rem;
+  }
+  .wp-cover-subtitle {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===================================
+   Whitepaper Accordion
+   =================================== */
+.wp-accordion {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wp-acc-item {
+  border-bottom: 1px solid #e5e7eb;
+}
+.wp-acc-item:first-child {
+  border-top: 1px solid #e5e7eb;
+}
+
+.wp-acc-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+.wp-acc-header:hover {
+  background: #f7f9fc;
+}
+
+.wp-acc-label {
+  font-family: "Times New Roman", "Georgia", serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #C9A96E;
+  text-transform: uppercase;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.wp-acc-title {
+  font-family: "Shippori Mincho", "Yu Mincho", "游明朝", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0B1F3A;
+  flex: 1;
+}
+
+.wp-acc-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.wp-acc-icon::before,
+.wp-acc-icon::after {
+  content: "";
+  position: absolute;
+  background: #0B1F3A;
+  transition: transform 0.3s ease;
+}
+.wp-acc-icon::before {
+  top: 50%;
+  left: 3px;
+  right: 3px;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+.wp-acc-icon::after {
+  left: 50%;
+  top: 3px;
+  bottom: 3px;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+.wp-acc-header[aria-expanded="true"] .wp-acc-icon::after {
+  transform: translateX(-50%) rotate(90deg);
+  opacity: 0;
+}
+
+.wp-acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.wp-acc-content {
+  padding: 0 8px 32px 96px;
+}
+.wp-acc-content p {
+  color: #333;
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+.wp-acc-content .wp-diagram {
+  margin-top: 24px;
+}
+.wp-acc-content .wp-closing-wish {
+  margin-top: 16px;
+  font-style: italic;
+  color: #666;
+}
+.wp-acc-content .wp-closing-sign {
+  margin-top: 24px;
+  font-weight: 600;
+  color: #0B1F3A;
+}
+
+@media (max-width: 768px) {
+  .wp-acc-label { min-width: 60px; font-size: 0.6rem; }
+  .wp-acc-title { font-size: 0.95rem; }
+  .wp-acc-content { padding: 0 8px 24px 8px; }
+  .wp-acc-header { gap: 10px; padding: 16px 4px; }
+}
+
+/* ===================================
+   Whitepaper Chapter 6 — 4 Abilities
+   =================================== */
+.wp-chapter-subtitle {
+  font-family: "Shippori Mincho", "Noto Sans JP", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #00509e;
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+
+.wp-ch6-abilities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.wp-ch6-ability-card {
+  background: #fff;
+  border: 1px solid #e0e8f0;
+  border-radius: 12px;
+  padding: 28px 24px;
+  position: relative;
+}
+
+.wp-ch6-ability-card--primary {
+  border-color: #C9A96E;
+  background: linear-gradient(135deg, #fffdf7 0%, #fff 100%);
+}
+
+.wp-ch6-ability-num {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #00509e;
+  margin-bottom: 8px;
+}
+
+.wp-ch6-ability-card--primary .wp-ch6-ability-num {
+  color: #C9A96E;
+}
+
+.wp-ch6-ability-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.wp-ch6-ability-card p {
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .wp-ch6-abilities {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===================================
@@ -2751,3 +3493,291 @@ img {
     padding: 20px;
   }
 }
+
+/* ===================================
+   いちごちゃん Chat Widget — 9 Images
+   =================================== */
+
+/* ── Floating button ── */
+.ichigo-widget-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 100px;
+  height: 100px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ichigoBreath 3s ease-in-out infinite;
+}
+.ichigo-widget-btn:hover {
+  animation-play-state: paused;
+  transform: scale(1.05);
+}
+
+@keyframes ichigoBreath {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+/* Dual-image hover swap (normal ↔ hover) */
+.ichigo-btn-img {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,0.15));
+  transition: opacity 0.3s ease;
+}
+.ichigo-btn-normal { opacity: 1; }
+.ichigo-btn-hover  { opacity: 0; }
+.ichigo-widget-btn:hover .ichigo-btn-normal { opacity: 0; }
+.ichigo-widget-btn:hover .ichigo-btn-hover  { opacity: 1; }
+
+/* Tooltip — academic gold/navy speech bubble */
+.ichigo-tooltip {
+  position: absolute;
+  top: -52px;
+  right: -8px;
+  background: #0B1F3A;
+  color: #C9A96E;
+  border: 1px solid #C9A96E;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: "Shippori Mincho", "Yu Mincho", serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(11, 31, 58, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  transform: translateY(4px);
+}
+.ichigo-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 24px;
+  width: 10px;
+  height: 10px;
+  background: #0B1F3A;
+  border-right: 1px solid #C9A96E;
+  border-bottom: 1px solid #C9A96E;
+  transform: rotate(45deg);
+}
+.ichigo-widget-btn:hover .ichigo-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Chat panel ── */
+.ichigo-chat-panel {
+  position: fixed;
+  bottom: 130px;
+  right: 24px;
+  width: 360px;
+  height: 500px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.ichigo-chat-panel.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Header */
+.ichigo-chat-header {
+  background: #0B1F3A;
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ichigo-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ichigo-header-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.ichigo-header-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.ichigo-header-status {
+  display: block;
+  font-size: 10px;
+  color: #4ade80;
+}
+.ichigo-close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  line-height: 1;
+}
+.ichigo-close-btn:hover { opacity: 1; }
+
+/* Chat body */
+.ichigo-chat-body {
+  flex: 1;
+  padding: 16px;
+  background: #F9FAFB;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Messages */
+.ichigo-msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.ichigo-msg--ai { flex-direction: row; }
+.ichigo-msg--user { flex-direction: row-reverse; }
+
+.ichigo-msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.ichigo-bubble {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 80%;
+}
+.ichigo-msg--ai .ichigo-bubble {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  border-bottom-left-radius: 4px;
+}
+.ichigo-msg--ai .ichigo-bubble a {
+  color: #00509e;
+}
+.ichigo-msg--user .ichigo-bubble {
+  background: #0B1F3A;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* Typing indicator */
+.ichigo-typing .ichigo-bubble {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 12px 18px;
+}
+.ichigo-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #999;
+  animation: ichigoBounce 1.2s infinite;
+}
+.ichigo-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.ichigo-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes ichigoBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+/* Footer */
+.ichigo-chat-footer {
+  padding: 12px 14px;
+  background: #fff;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#ichigoChatInput {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 24px;
+  outline: none;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+#ichigoChatInput:focus {
+  border-color: #0B1F3A;
+}
+.ichigo-send-btn {
+  background: #0B1F3A;
+  color: #C9A96E;
+  border: none;
+  padding: 0 18px;
+  border-radius: 24px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.ichigo-send-btn:hover {
+  background: #142d52;
+}
+
+/* ── Mobile: fullscreen immersive ── */
+@media (max-width: 768px) {
+  .ichigo-chat-panel {
+    right: 0; left: 0; bottom: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .ichigo-chat-header {
+    padding-top: env(safe-area-inset-top, 15px);
+  }
+  .ichigo-chat-footer {
+    padding-bottom: env(safe-area-inset-bottom, 15px);
+  }
+  .ichigo-widget-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 80px;
+    height: 80px;
+  }
+  .ichigo-btn-face { width: 68px; height: 68px; }
+}
+
+/* Hide float btn & lock scroll when chat is open */
+body.chat-open { overflow: hidden; }
+body.chat-open #ichigoBtn { display: none; }

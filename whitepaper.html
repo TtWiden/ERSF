@@ -15,7 +15,7 @@
   <!-- ========== Header ========== -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="index.html" class="logo">
+      <a href="index.html" class="logo"><img src="logo2.png" alt="EARS" class="logo-icon">
         <span class="logo-main" data-i18n="footer.org_name">一般財団法人教育研究支援機構</span>
         <span class="logo-sub">Education Research Support Foundation</span>
       </a>
@@ -26,23 +26,29 @@
             <a href="about.html" class="nav-link" data-i18n="nav.about">私たちについて</a>
             <ul class="nav-dropdown">
               <li><a href="about.html#philosophy" data-i18n="nav.philosophy">理念·思想</a></li>
-              <li><a href="index.html#message" data-i18n="nav.message">理事長メッセージ</a></li>
+              <li><a href="about.html#message" data-i18n="nav.message">理事長メッセージ</a></li>
               <li><a href="about.html#shared" data-i18n="nav.shared">思想共有</a></li>
             </ul>
           </li>
-          <li><a href="whitepaper.html" class="nav-link" data-i18n="nav.whitepaper">白皮書</a></li>
-          <li><a href="services.html" class="nav-link" data-i18n="nav.services">講習・イベント</a></li>
-          <li><a href="research.html" class="nav-link" data-i18n="nav.research">研究・対話テーマ</a></li>
-          <li><a href="scholarship.html" class="nav-link" data-i18n="nav.scholarship">奨学金</a></li>
           <li class="nav-has-dropdown">
-            <a href="#" class="nav-link" data-i18n="nav.news">お知らせ</a>
+            <a href="services.html" class="nav-link">教育・プログラム</a>
             <ul class="nav-dropdown">
-              <li class="nav-dropdown-heading" data-i18n="nav.programs">プログラム</li>
-              <li><a href="dx-program.html" data-i18n="nav.dx_program">DX推進リーダー育成プログラム</a></li>
+              <li><a href="services.html">事業内容</a></li>
+              <li><a href="dx-program.html">DX推進リーダー育成</a></li>
               <li><a href="ai-dx-academy.html">AI-DX Academy</a></li>
-              <li><a href="realestate-dx.html" data-i18n="nav.realestate_dx">不動産業AI-DX戦略プログラム</a></li>
+              <li><a href="realestate-dx.html">不動産業AI-DX戦略</a></li>
             </ul>
           </li>
+          <li class="nav-has-dropdown">
+            <a href="research.html" class="nav-link">研究・出版</a>
+            <ul class="nav-dropdown">
+              <li><a href="research.html">研究・対話テーマ</a></li>
+              <li><a href="whitepaper.html">白皮書</a></li>
+              <li><a href="kaya.html">広報誌『萱』</a></li>
+            </ul>
+          </li>
+          <li><a href="scholarship.html" class="nav-link" data-i18n="nav.scholarship">奨学金</a></li>
+          <li><a href="services.html#events" class="nav-link">お知らせ</a></li>
         </ul>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
@@ -53,248 +59,321 @@
     </div>
   </header>
 
-  <!-- ========== Page Hero ========== -->
-  <section class="page-hero">
-    <div class="page-hero-inner">
-      <p class="page-hero-label">White Paper</p>
-      <h1 class="page-hero-title" data-i18n="wp.hero_title">AIと仮想通貨に関する白皮書</h1>
-      <p class="page-hero-subtitle" data-i18n="wp.hero_subtitle">― 社会が次に必要とする価値を、教育として先に形にする ―</p>
-      <p class="page-hero-breadcrumb"><a href="index.html" data-i18n="about.breadcrumb_home">ホーム</a> ／ 白皮書</p>
+  <!-- ========== Whitepaper Cover ========== -->
+  <section class="wp-cover" id="wp-cover">
+    <!-- Gold ornamental corners -->
+    <div class="wp-cover-corner wp-cover-corner--tl"></div>
+    <div class="wp-cover-corner wp-cover-corner--tr"></div>
+    <div class="wp-cover-corner wp-cover-corner--bl"></div>
+    <div class="wp-cover-corner wp-cover-corner--br"></div>
+    <!-- Gold border frame -->
+    <div class="wp-cover-frame"></div>
+    <div class="wp-cover-inner">
+      <div class="wp-cover-top">
+        <img src="logo2.png" alt="EARS Logo" class="wp-cover-logo">
+        <p class="wp-cover-label">WHITE PAPER</p>
+        <div class="wp-cover-line"></div>
+      </div>
+      <div class="wp-cover-center">
+        <h1 class="wp-cover-title">AIと仮想通貨に関する<br>白皮書</h1>
+        <p class="wp-cover-title-en">White Paper on AI and Cryptocurrency</p>
+        <p class="wp-cover-subtitle">― 社会が次に必要とする価値を、教育として先に形にする ―</p>
+      </div>
+      <div class="wp-cover-bottom">
+        <div class="wp-cover-line"></div>
+        <p class="wp-cover-org">一般財団法人 教育研究支援機構</p>
+        <p class="wp-cover-org-en">Education Research Support Foundation</p>
+        <p class="wp-cover-year">2025</p>
+      </div>
     </div>
+    <a href="#wp-body" class="wp-cover-scroll">
+      <span>SCROLL</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 4v14M2 14l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </section>
 
-  <!-- ========== はじめに ========== -->
-  <section class="section">
+  <!-- ========== Whitepaper Accordion ========== -->
+  <section class="section" id="wp-body">
     <div class="container">
       <div class="section-header fade-in">
-        <p class="section-label">Introduction</p>
-        <h2 class="section-title" data-i18n="wp.intro_title">はじめに</h2>
-      </div>
-      <div class="wp-intro fade-in">
-        <p data-i18n="wp.intro_text">本白皮書は、AIおよび仮想通貨（暗号資産）を投資・技術革新の文脈に限定せず、社会構造、経済、教育、そして人間の価値という視点から総合的に整理したものである。本財団の思想を明確に示すと同時に、未来社会に向けた教育の方向性を提示する。</p>
+        <p class="section-label">White Paper</p>
+        <h2 class="section-title" data-i18n="wp.hero_title">AIと仮想通貨に関する白皮書</h2>
+        <p class="page-hero-subtitle" data-i18n="wp.hero_subtitle" style="margin-top:8px;">― 社会が次に必要とする価値を、教育として先に形にする ―</p>
       </div>
 
-    </div>
-  </section>
+      <div class="wp-accordion fade-in">
 
-  <!-- ========== 第1章 ========== -->
-  <section class="section" style="background: #f7f9fc;">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p class="section-label">Chapter 1</p>
-        <h2 class="section-title" data-i18n="wp.ch1_title">AIが変える社会構造</h2>
-      </div>
-      <div class="wp-chapter-body fade-in">
-        <p data-i18n="wp.ch1_text">AIは、知識の検索・整理・分析といった領域において人間を大きく補完する存在となった。これにより、「知っていること」そのものの価値は相対的に低下し、判断、倫理、責任といった人間固有の領域がより重要になっている。</p>
-      </div>
-
-      <!-- 図解① AIと人間の役割 -->
-      <div class="wp-diagram fade-in">
-        <p class="wp-diagram-title" data-i18n="wp.ch1_diagram_title">AIと人間の役割</p>
-        <div class="wp-diagram-dual">
-          <div class="wp-diagram-card wp-diagram-card--ai">
-            <div class="wp-diagram-card-icon">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/><path d="M18 24h12M24 18v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <!-- はじめに -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Introduction</span>
+            <span class="wp-acc-title" data-i18n="wp.intro_title">はじめに</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <p data-i18n="wp.intro_text">本白皮書は、AIおよび仮想通貨（暗号資産）を投資・技術革新の文脈に限定せず、社会構造、経済、教育、そして人間の価値という視点から総合的に整理したものである。本財団の思想を明確に示すと同時に、未来社会に向けた教育の方向性を提示する。</p>
             </div>
-            <h4 data-i18n="wp.ch1_ai_title">AIの領域</h4>
-            <ul class="wp-diagram-list">
-              <li data-i18n="wp.ch1_ai_1">情報処理</li>
-              <li data-i18n="wp.ch1_ai_2">分析・予測</li>
-              <li data-i18n="wp.ch1_ai_3">反復学習</li>
-            </ul>
-          </div>
-          <div class="wp-diagram-connector">
-            <div class="wp-diagram-connector-line"></div>
-            <span class="wp-diagram-connector-label" data-i18n="wp.ch1_connector">協働・補完</span>
-            <div class="wp-diagram-connector-line"></div>
-          </div>
-          <div class="wp-diagram-card wp-diagram-card--human">
-            <div class="wp-diagram-card-icon">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <h4 data-i18n="wp.ch1_human_title">人間の領域</h4>
-            <ul class="wp-diagram-list">
-              <li data-i18n="wp.ch1_human_1">価値判断</li>
-              <li data-i18n="wp.ch1_human_2">倫理と責任</li>
-              <li data-i18n="wp.ch1_human_3">創造と意味</li>
-            </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ========== 第2章 ========== -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p class="section-label">Chapter 2</p>
-        <h2 class="section-title" data-i18n="wp.ch2_title">仮想通貨と信用の再設計</h2>
-      </div>
-      <div class="wp-chapter-body fade-in">
-        <p data-i18n="wp.ch2_text">仮想通貨は、新しい通貨というよりも、「信用を誰が、どのように管理するのか」という問いを社会に投げかける技術である。中央集権的な信用モデルに対し、分散型信用という新しい選択肢を提示している。</p>
-      </div>
-
-      <!-- 図解② 中央集権 vs 分散型信用 -->
-      <div class="wp-diagram fade-in">
-        <p class="wp-diagram-title" data-i18n="wp.ch2_diagram_title">中央集権 vs 分散型信用</p>
-        <div class="wp-diagram-dual">
-          <div class="wp-diagram-card wp-diagram-card--central">
-            <div class="wp-diagram-card-icon">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 6l16 10v4H8v-4L24 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 20v16M20 20v16M28 20v16M36 20v16" stroke="currentColor" stroke-width="2"/><path d="M8 36h32v4H8z" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <h4 data-i18n="wp.ch2_central_title">中央集権</h4>
-            <ul class="wp-diagram-list">
-              <li data-i18n="wp.ch2_central_1">国家</li>
-              <li data-i18n="wp.ch2_central_2">中央銀行</li>
-              <li data-i18n="wp.ch2_central_3">信用の集中管理</li>
-            </ul>
-          </div>
-          <div class="wp-diagram-connector">
-            <div class="wp-diagram-connector-line"></div>
-            <span class="wp-diagram-connector-label">VS</span>
-            <div class="wp-diagram-connector-line"></div>
-          </div>
-          <div class="wp-diagram-card wp-diagram-card--distributed">
-            <div class="wp-diagram-card-icon">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="30" r="4" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="30" r="4" stroke="currentColor" stroke-width="2"/><path d="M24 16v6M15 28l7-6M33 28l-7-6M16 30h16" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <h4 data-i18n="wp.ch2_distributed_title">分散型</h4>
-            <ul class="wp-diagram-list">
-              <li data-i18n="wp.ch2_distributed_1">ブロックチェーン</li>
-              <li data-i18n="wp.ch2_distributed_2">分散ネットワーク</li>
-              <li data-i18n="wp.ch2_distributed_3">改ざん困難な記録</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 第3章 ========== -->
-  <section class="section" style="background: #f7f9fc;">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p class="section-label">Chapter 3</p>
-        <h2 class="section-title" data-i18n="wp.ch3_title">AIと仮想通貨の交差点</h2>
-      </div>
-      <div class="wp-chapter-body fade-in">
-        <p data-i18n="wp.ch3_text">AIによる自動化と、ブロックチェーンによる分散型信用は、従来の中央集権的社会モデルを根本から見直す契機となっている。効率性と信頼性の両立が、新しい社会設計の鍵となる。</p>
-      </div>
-
-      <!-- 図解③ AI × ブロックチェーン × 人間 -->
-      <div class="wp-diagram fade-in">
-        <p class="wp-diagram-title" data-i18n="wp.ch3_diagram_title">AI × ブロックチェーン × 人間</p>
-        <div class="wp-diagram-triangle">
-          <div class="wp-diagram-tri-item">
-            <div class="wp-diagram-tri-circle wp-diagram-tri-circle--blue">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="2"/><path d="M18 24h12M24 18v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <span class="wp-diagram-tri-label">AI</span>
-            <span class="wp-diagram-tri-sub" data-i18n="wp.ch3_ai_sub">効率</span>
-          </div>
-          <div class="wp-diagram-tri-lines"></div>
-          <div class="wp-diagram-tri-bottom">
-            <div class="wp-diagram-tri-item">
-              <div class="wp-diagram-tri-circle wp-diagram-tri-circle--green">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="30" r="4" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="30" r="4" stroke="currentColor" stroke-width="2"/><path d="M24 16v6M15 28l7-6M33 28l-7-6" stroke="currentColor" stroke-width="2"/></svg>
+        <!-- 第1章 -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Chapter 1</span>
+            <span class="wp-acc-title" data-i18n="wp.ch1_title">AIが変える社会構造</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <p data-i18n="wp.ch1_text">AIは、知識の検索・整理・分析といった領域において人間を大きく補完する存在となった。これにより、「知っていること」そのものの価値は相対的に低下し、判断、倫理、責任といった人間固有の領域がより重要になっている。</p>
+              <div class="wp-diagram">
+                <p class="wp-diagram-title" data-i18n="wp.ch1_diagram_title">AIと人間の役割</p>
+                <div class="wp-diagram-dual">
+                  <div class="wp-diagram-card wp-diagram-card--ai">
+                    <div class="wp-diagram-card-icon">
+                      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/><path d="M18 24h12M24 18v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h4 data-i18n="wp.ch1_ai_title">AIの領域</h4>
+                    <ul class="wp-diagram-list">
+                      <li data-i18n="wp.ch1_ai_1">情報処理</li>
+                      <li data-i18n="wp.ch1_ai_2">分析・予測</li>
+                      <li data-i18n="wp.ch1_ai_3">反復学習</li>
+                    </ul>
+                  </div>
+                  <div class="wp-diagram-connector">
+                    <div class="wp-diagram-connector-line"></div>
+                    <span class="wp-diagram-connector-label" data-i18n="wp.ch1_connector">協働・補完</span>
+                    <div class="wp-diagram-connector-line"></div>
+                  </div>
+                  <div class="wp-diagram-card wp-diagram-card--human">
+                    <div class="wp-diagram-card-icon">
+                      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <h4 data-i18n="wp.ch1_human_title">人間の領域</h4>
+                    <ul class="wp-diagram-list">
+                      <li data-i18n="wp.ch1_human_1">価値判断</li>
+                      <li data-i18n="wp.ch1_human_2">倫理と責任</li>
+                      <li data-i18n="wp.ch1_human_3">創造と意味</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <span class="wp-diagram-tri-label" data-i18n="wp.ch3_blockchain">ブロックチェーン</span>
-              <span class="wp-diagram-tri-sub" data-i18n="wp.ch3_blockchain_sub">信頼</span>
             </div>
-            <div class="wp-diagram-tri-item">
-              <div class="wp-diagram-tri-circle">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+        </div>
+
+        <!-- 第2章 -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Chapter 2</span>
+            <span class="wp-acc-title" data-i18n="wp.ch2_title">仮想通貨と信用の再設計</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <p data-i18n="wp.ch2_text">仮想通貨は、新しい通貨というよりも、「信用を誰が、どのように管理するのか」という問いを社会に投げかける技術である。中央集権的な信用モデルに対し、分散型信用という新しい選択肢を提示している。</p>
+              <div class="wp-diagram">
+                <p class="wp-diagram-title" data-i18n="wp.ch2_diagram_title">中央集権 vs 分散型信用</p>
+                <div class="wp-diagram-dual">
+                  <div class="wp-diagram-card wp-diagram-card--central">
+                    <div class="wp-diagram-card-icon">
+                      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 6l16 10v4H8v-4L24 6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 20v16M20 20v16M28 20v16M36 20v16" stroke="currentColor" stroke-width="2"/><path d="M8 36h32v4H8z" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <h4 data-i18n="wp.ch2_central_title">中央集権</h4>
+                    <ul class="wp-diagram-list">
+                      <li data-i18n="wp.ch2_central_1">国家</li>
+                      <li data-i18n="wp.ch2_central_2">中央銀行</li>
+                      <li data-i18n="wp.ch2_central_3">信用の集中管理</li>
+                    </ul>
+                  </div>
+                  <div class="wp-diagram-connector">
+                    <div class="wp-diagram-connector-line"></div>
+                    <span class="wp-diagram-connector-label">VS</span>
+                    <div class="wp-diagram-connector-line"></div>
+                  </div>
+                  <div class="wp-diagram-card wp-diagram-card--distributed">
+                    <div class="wp-diagram-card-icon">
+                      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="30" r="4" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="30" r="4" stroke="currentColor" stroke-width="2"/><path d="M24 16v6M15 28l7-6M33 28l-7-6M16 30h16" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <h4 data-i18n="wp.ch2_distributed_title">分散型</h4>
+                    <ul class="wp-diagram-list">
+                      <li data-i18n="wp.ch2_distributed_1">ブロックチェーン</li>
+                      <li data-i18n="wp.ch2_distributed_2">分散ネットワーク</li>
+                      <li data-i18n="wp.ch2_distributed_3">改ざん困難な記録</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <span class="wp-diagram-tri-label" data-i18n="wp.ch3_human">人間</span>
-              <span class="wp-diagram-tri-sub" data-i18n="wp.ch3_human_sub">価値判断</span>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ========== 第4章 ========== -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p class="section-label">Chapter 4</p>
-        <h2 class="section-title" data-i18n="wp.ch4_title">教育への示唆</h2>
-      </div>
-      <div class="wp-chapter-body fade-in">
-        <p data-i18n="wp.ch4_text">これからの教育は、知識を与えることではなく、問いを立て、価値を判断し、社会と向き合う力を育むことが中心となる。</p>
-      </div>
-
-      <!-- 図解④ 教育のシフト -->
-      <div class="wp-diagram fade-in">
-        <p class="wp-diagram-title" data-i18n="wp.ch4_diagram_title">教育のシフト</p>
-        <div class="wp-diagram-transform">
-          <div class="wp-diagram-transform-card wp-diagram-transform-card--old">
-            <span class="wp-diagram-transform-badge" data-i18n="wp.ch4_old_badge">従来型教育</span>
-            <h4 data-i18n="wp.ch4_old_title">これまで</h4>
-            <ul class="wp-diagram-list">
-              <li data-i18n="wp.ch4_old_1">知識伝達</li>
-              <li data-i18n="wp.ch4_old_2">正解</li>
-              <li data-i18n="wp.ch4_old_3">試験</li>
-              <li data-i18n="wp.ch4_old_4">一方向</li>
-            </ul>
-          </div>
-          <div class="wp-diagram-transform-arrow">
-            <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 12h40M34 4l8 8-8 8" stroke="#00509e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="wp-diagram-transform-card wp-diagram-transform-card--new">
-            <span class="wp-diagram-transform-badge wp-diagram-transform-badge--new" data-i18n="wp.ch4_new_badge">未来型教育</span>
-            <h4 data-i18n="wp.ch4_new_title">これから</h4>
-            <ul class="wp-diagram-list">
-              <li data-i18n="wp.ch4_new_1">問い</li>
-              <li data-i18n="wp.ch4_new_2">対話</li>
-              <li data-i18n="wp.ch4_new_3">思考</li>
-              <li data-i18n="wp.ch4_new_4">多様な価値</li>
-            </ul>
+        <!-- 第3章 -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Chapter 3</span>
+            <span class="wp-acc-title" data-i18n="wp.ch3_title">AIと仮想通貨の交差点</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <p data-i18n="wp.ch3_text">AIによる自動化と、ブロックチェーンによる分散型信用は、従来の中央集権的社会モデルを根本から見直す契機となっている。効率性と信頼性の両立が、新しい社会設計の鍵となる。</p>
+              <div class="wp-diagram">
+                <p class="wp-diagram-title" data-i18n="wp.ch3_diagram_title">AI × ブロックチェーン × 人間</p>
+                <div class="wp-diagram-triangle">
+                  <div class="wp-diagram-tri-item">
+                    <div class="wp-diagram-tri-circle wp-diagram-tri-circle--blue">
+                      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="2"/><path d="M18 24h12M24 18v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <span class="wp-diagram-tri-label">AI</span>
+                    <span class="wp-diagram-tri-sub" data-i18n="wp.ch3_ai_sub">効率</span>
+                  </div>
+                  <div class="wp-diagram-tri-lines"></div>
+                  <div class="wp-diagram-tri-bottom">
+                    <div class="wp-diagram-tri-item">
+                      <div class="wp-diagram-tri-circle wp-diagram-tri-circle--green">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="30" r="4" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="30" r="4" stroke="currentColor" stroke-width="2"/><path d="M24 16v6M15 28l7-6M33 28l-7-6" stroke="currentColor" stroke-width="2"/></svg>
+                      </div>
+                      <span class="wp-diagram-tri-label" data-i18n="wp.ch3_blockchain">ブロックチェーン</span>
+                      <span class="wp-diagram-tri-sub" data-i18n="wp.ch3_blockchain_sub">信頼</span>
+                    </div>
+                    <div class="wp-diagram-tri-item">
+                      <div class="wp-diagram-tri-circle">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2"/></svg>
+                      </div>
+                      <span class="wp-diagram-tri-label" data-i18n="wp.ch3_human">人間</span>
+                      <span class="wp-diagram-tri-sub" data-i18n="wp.ch3_human_sub">価値判断</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ========== 第5章 ========== -->
-  <section class="section" style="background: #f7f9fc;">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p class="section-label">Chapter 5</p>
-        <h2 class="section-title" data-i18n="wp.ch5_title">本財団の思想と役割</h2>
-      </div>
-      <div class="wp-chapter-body fade-in">
-        <div class="wp-foundation-statement">
-          <p class="wp-foundation-lead" data-i18n="wp.ch5_lead">一般財団法人教育研究支援機構は、知識を教える場ではなく、社会が次に必要とする価値を教育という形で先に形にする場である。</p>
+        <!-- 第4章 -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Chapter 4</span>
+            <span class="wp-acc-title" data-i18n="wp.ch4_title">教育への示唆</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <p data-i18n="wp.ch4_text">これからの教育は、知識を与えることではなく、問いを立て、価値を判断し、社会と向き合う力を育むことが中心となる。</p>
+              <div class="wp-diagram">
+                <p class="wp-diagram-title" data-i18n="wp.ch4_diagram_title">教育のシフト</p>
+                <div class="wp-diagram-transform">
+                  <div class="wp-diagram-transform-card wp-diagram-transform-card--old">
+                    <span class="wp-diagram-transform-badge" data-i18n="wp.ch4_old_badge">従来型教育</span>
+                    <h4 data-i18n="wp.ch4_old_title">これまで</h4>
+                    <ul class="wp-diagram-list">
+                      <li data-i18n="wp.ch4_old_1">知識伝達</li>
+                      <li data-i18n="wp.ch4_old_2">正解</li>
+                      <li data-i18n="wp.ch4_old_3">試験</li>
+                      <li data-i18n="wp.ch4_old_4">一方向</li>
+                    </ul>
+                  </div>
+                  <div class="wp-diagram-transform-arrow">
+                    <svg viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 12h40M34 4l8 8-8 8" stroke="#00509e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="wp-diagram-transform-card wp-diagram-transform-card--new">
+                    <span class="wp-diagram-transform-badge wp-diagram-transform-badge--new" data-i18n="wp.ch4_new_badge">未来型教育</span>
+                    <h4 data-i18n="wp.ch4_new_title">これから</h4>
+                    <ul class="wp-diagram-list">
+                      <li data-i18n="wp.ch4_new_1">問い</li>
+                      <li data-i18n="wp.ch4_new_2">対話</li>
+                      <li data-i18n="wp.ch4_new_3">思考</li>
+                      <li data-i18n="wp.ch4_new_4">多様な価値</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ========== おわりに ========== -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header fade-in">
-        <p class="section-label">Closing</p>
-        <h2 class="section-title" data-i18n="wp.closing_title">おわりに</h2>
-      </div>
-      <div class="wp-closing fade-in">
-        <p data-i18n="wp.closing_text">AIと仮想通貨は目的ではない。それらは、人間と社会の在り方を問い直すための素材である。</p>
-        <p class="wp-closing-wish" data-i18n="wp.closing_wish">本白皮書が、未来社会を静かに支える思考の基盤となることを願う。</p>
-        <p class="wp-closing-sign" data-i18n="wp.closing_sign">一般財団法人 教育研究支援機構</p>
-      </div>
-    </div>
-  </section>
+        <!-- 第5章 -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Chapter 5</span>
+            <span class="wp-acc-title" data-i18n="wp.ch5_title">本財団の思想と役割</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <div class="wp-foundation-statement">
+                <p class="wp-foundation-lead" data-i18n="wp.ch5_lead">一般財団法人教育研究支援機構は、知識を教える場ではなく、社会が次に必要とする価値を教育という形で先に形にする場である。</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  <!-- ========== CTA ========== -->
-  <section class="section" style="background: #f7f9fc;">
-    <div class="container">
-      <div class="dx-cta fade-in">
+        <!-- 第6章 -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Chapter 6</span>
+            <span class="wp-acc-title">AI時代における人材価値の再定義と教育モデルの進化</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <h3 class="wp-chapter-subtitle">今後価値が出る教育とは何か</h3>
+              <p>AIの進化により、人材の価値は大きく変化している。従来の教育は「知識」や「スキルの習得」を中心としていたが、AIがそれらを代替・拡張する現在において、その前提は崩れつつある。今後価値を持つ人材とは、単にAIを使いこなす人ではない。AIと共に価値を創出し、組織を設計できる人材である。本章では、これからの教育が重視すべき4つの能力を提示する。</p>
+              <div class="wp-diagram">
+                <p class="wp-diagram-title">これからの教育が重視すべき4つの能力</p>
+                <div class="wp-ch6-abilities">
+                  <div class="wp-ch6-ability-card">
+                    <span class="wp-ch6-ability-num">①</span>
+                    <h4>AI人格エージェント活用能力</h4>
+                    <p>AIは単なるツールではなく、「人格的に振る舞うパートナー」へと進化している。人材には、AIを指示するのではなく、役割・性格・目的を持つエージェントとして設計し活用する能力が求められる。これにより、個人が複数のAIと協働し、拡張型人材へと進化する。</p>
+                  </div>
+                  <div class="wp-ch6-ability-card">
+                    <span class="wp-ch6-ability-num">②</span>
+                    <h4>仮想チーム運営能力</h4>
+                    <p>AIの普及により、組織は物理的チームからAIを含む仮想チームへと移行する。人材には、AIエージェントを含めたチームを編成し、タスクを分配し成果を統合する能力が求められる。</p>
+                  </div>
+                  <div class="wp-ch6-ability-card">
+                    <span class="wp-ch6-ability-num">③</span>
+                    <h4>AI＋人間の協働設計能力</h4>
+                    <p>AIと人間の役割分担を設計することが重要となる。AIに任せる領域と人間が担う領域を見極め、最適な協働構造を設計する能力が必要である。</p>
+                  </div>
+                  <div class="wp-ch6-ability-card wp-ch6-ability-card--primary">
+                    <span class="wp-ch6-ability-num">④</span>
+                    <h4>意思決定力（最重要）</h4>
+                    <p>AIは分析・提案を行うが、最終的な意思決定は人間が担う。情報を解釈し責任を持って判断する高度な意思決定力が求められる。</p>
+                  </div>
+                </div>
+              </div>
+              <p class="wp-foundation-lead">「AIを使える人」を育てる教育から、「AIと組織を構築できる人」を育てる教育へ。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- おわりに -->
+        <div class="wp-acc-item">
+          <button class="wp-acc-header" aria-expanded="false">
+            <span class="wp-acc-label">Closing</span>
+            <span class="wp-acc-title" data-i18n="wp.closing_title">おわりに</span>
+            <span class="wp-acc-icon"></span>
+          </button>
+          <div class="wp-acc-body">
+            <div class="wp-acc-content">
+              <p data-i18n="wp.closing_text">AIと仮想通貨は目的ではない。それらは、人間と社会の在り方を問い直すための素材である。</p>
+              <p class="wp-closing-wish" data-i18n="wp.closing_wish">本白皮書が、未来社会を静かに支える思考の基盤となることを願う。</p>
+              <p class="wp-closing-sign" data-i18n="wp.closing_sign">一般財団法人 教育研究支援機構</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.wp-accordion -->
+
+      <div class="dx-cta fade-in" style="margin-top: 64px;">
         <p data-i18n="wp.cta_text">思想を、学びの支援という形で社会へ。</p>
         <a href="scholarship.html" class="contact-email" data-i18n="wp.cta_link">奨学金ページへ</a>
       </div>
+
     </div>
   </section>
 
@@ -327,6 +406,35 @@
       </div>
     </div>
   </footer>
+
+  <!-- いちごちゃん AI Chat Widget -->
+  <div class="ichigo-widget-btn" id="ichigoBtn" onclick="toggleIchigoChat()">
+    <img src="jwelcome.png" alt="いちごちゃん" class="ichigo-btn-img ichigo-btn-normal" id="ichigoBtnFace">
+    <img src="jhappy.png" alt="" class="ichigo-btn-img ichigo-btn-hover">
+    <span class="ichigo-tooltip">進学の悩み、聞いてあげるにゃ🍓</span>
+  </div>
+  <div class="ichigo-chat-panel" id="ichigoPanel">
+    <div class="ichigo-chat-header">
+      <div class="ichigo-header-info">
+        <img src="janswer.png" alt="" class="ichigo-header-avatar">
+        <div>
+          <span class="ichigo-header-title">いちごちゃん</span>
+          <span class="ichigo-header-status">● オンライン</span>
+        </div>
+      </div>
+      <button class="ichigo-close-btn" onclick="toggleIchigoChat()">×</button>
+    </div>
+    <div class="ichigo-chat-body" id="ichigoChatBody">
+      <div class="ichigo-msg ichigo-msg--ai">
+        <img src="jwelcome.png" alt="" class="ichigo-msg-avatar">
+        <div class="ichigo-bubble">こんにちはにゃ！🍓 教育研究支援機構のいちごちゃんですみゃ。何かお手伝いできることはあるにゃ？</div>
+      </div>
+    </div>
+    <div class="ichigo-chat-footer">
+      <input type="text" id="ichigoChatInput" placeholder="メッセージを入力..." onkeydown="if(event.key==='Enter')sendIchigoMsg()">
+      <button class="ichigo-send-btn" onclick="sendIchigoMsg()">送信</button>
+    </div>
+  </div>
 
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js?v=20260209b"></script>
   <script src="i18n.js"></script>
