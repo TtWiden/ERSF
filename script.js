@@ -3,9 +3,29 @@ document.addEventListener("DOMContentLoaded", function() {
   var hamburger = document.getElementById("hamburger");
   var nav = document.getElementById("nav");
 
-  // Move nav outside header to fix mobile stacking context issue
-  // (backdrop-filter on header traps position:fixed children)
-  document.body.insertBefore(nav, header.nextSibling);
+  // On mobile, move nav outside header to fix stacking context
+  // (backdrop-filter traps position:fixed children).
+  // On desktop, nav stays inside header-main-nav-inner for flex layout.
+  var navOriginalParent = nav.parentNode;
+  var navNextSibling = nav.nextSibling;
+  var mobileBreakpoint = 768;
+
+  function handleNavPlacement() {
+    if (window.innerWidth <= mobileBreakpoint) {
+      // Move nav to body for mobile drawer
+      if (nav.parentNode !== document.body) {
+        document.body.insertBefore(nav, header.nextSibling);
+      }
+    } else {
+      // Restore nav inside header for desktop flex layout
+      if (nav.parentNode !== navOriginalParent) {
+        navOriginalParent.insertBefore(nav, navNextSibling);
+      }
+    }
+  }
+
+  handleNavPlacement();
+  window.addEventListener("resize", handleNavPlacement);
 
   // Create overlay element for mobile nav
   var overlay = document.createElement("div");
@@ -146,17 +166,27 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
-  // ── Header scroll effect ──
-  function handleHeaderScroll() {
-    if (window.scrollY > 50) {
-      header.classList.add("scrolled");
+  // ── Smart sticky: header-main-nav hides on scroll down, shows on scroll up ──
+  var mainNav = document.querySelector(".header-main-nav");
+  var topBar = document.querySelector(".header-top-bar");
+  var lastScrollY = window.pageYOffset;
+  var scrollThreshold = 10;
+
+  function handleSmartSticky() {
+    var currentY = window.pageYOffset;
+
+    if (Math.abs(currentY - lastScrollY) <= scrollThreshold) return;
+
+    if (currentY > lastScrollY && currentY > 100) {
+      mainNav.classList.add("nav-hidden");
     } else {
-      header.classList.remove("scrolled");
+      mainNav.classList.remove("nav-hidden");
     }
+    lastScrollY = currentY;
   }
 
-  window.addEventListener("scroll", handleHeaderScroll, { passive: true });
-  handleHeaderScroll();
+  window.addEventListener("scroll", handleSmartSticky, { passive: true });
+  handleSmartSticky();
 
   // ── Smooth scroll for anchor links ──
   document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {

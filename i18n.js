@@ -673,7 +673,7 @@ function applyLanguage(lang) {
  * Create and inject the language switcher (globe icon + dropdown)
  */
 function createLangSwitcher() {
-  var headerInner = document.querySelector(".header-inner");
+  var headerInner = document.querySelector(".header-main-nav-inner");
   if (!headerInner) return;
 
   var switcher = document.createElement("div");
@@ -745,8 +745,8 @@ function injectLangSwitcherStyles() {
     "  transition: color 0.2s, background 0.2s;" +
     "}" +
     ".lang-globe-btn:hover {" +
-    "  color: #00509e;" +
-    "  background: rgba(0,80,158,0.06);" +
+    "  color: #C9A96E;" +
+    "  background: rgba(201,169,110,0.08);" +
     "}" +
     ".lang-dropdown {" +
     "  display: none;" +
@@ -785,6 +785,9 @@ function injectLangSwitcherStyles() {
     ".lang-btn.active {" +
     "  color: #00509e;" +
     "  font-weight: 700;" +
+    "}" +
+    "@media(max-width:768px){" +
+    "  .lang-globe { margin-left: auto; }" +
     "}";
   document.head.appendChild(style);
 }

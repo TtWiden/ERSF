@@ -23,6 +23,7 @@ body {
   background: #fff;
   line-height: 1.8;
   overflow-x: hidden;
+  padding-top: 84px; /* 40px (row1) + 44px (row2) */
 }
 
 a {
@@ -50,95 +51,107 @@ img {
    Header
    =================================== */
 .header {
+  width: 100%;
+}
+
+/* ── Row 1: org name (fixed, always locked at very top) ── */
+.header-top-bar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 64px;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(10px);
-  transition: box-shadow 0.3s ease, background 0.3s ease;
-}
-
-.header.scrolled {
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-}
-
-.header-inner {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
+  height: 40px;
+  z-index: 1002;
+  background: #ffffff;
   padding: 0 40px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 64px;
+  justify-content: center;
+  gap: 12px;
+  font-size: 11px;
+  border-bottom: 1px solid #eaeaea;
+  box-sizing: border-box;
+}
+.header-top-bar .jp-name {
+  font-weight: 700;
+  color: #00509e;
+  letter-spacing: 0.05em;
+}
+.header-top-bar .en-name {
+  color: #999;
+  letter-spacing: 0.06em;
+}
+
+/* ── Row 2: logo + nav (fixed below row1, smart hide/show) ── */
+.header-main-nav {
+  position: fixed;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  z-index: 1001;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  overflow: visible;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.header-main-nav.nav-hidden {
+  transform: translateY(-100%);
+}
+
+.header-main-nav-inner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 44px;
 }
 
 .logo {
-  display: grid;
-  grid-template-columns: 32px auto;
-  grid-template-rows: auto auto;
+  display: flex;
   align-items: center;
-  column-gap: 8px;
-  row-gap: 0;
   flex-shrink: 0;
+  margin-right: 40px;
 }
 
 .logo-icon {
   width: 32px;
   height: 32px;
   object-fit: contain;
-  grid-row: 1 / 3;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
 }
 
-.logo-main {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #00509e;
-  letter-spacing: 0.05em;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.logo-sub {
-  font-size: 0.55rem;
-  color: #888;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-/* Nav - fixed bar, same line as header */
+/* Nav - inline flex, fills remaining space */
 .nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 64px;
+  flex: 1;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 80px 0 40px;
-  z-index: 1050;
-  pointer-events: none;
+  justify-content: center;
+  height: 44px;
 }
 
 .nav-list {
   display: flex;
-  gap: 18px;
-  pointer-events: auto;
+  flex-direction: row;
+  justify-content: space-evenly;
   align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .nav-link {
-  font-size: 0.75rem;
+  font-family: "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: #333;
+  color: #0B1F3A;
+  letter-spacing: 0.05em;
   position: relative;
   padding: 4px 0;
   transition: color 0.3s ease;
@@ -149,19 +162,21 @@ img {
   content: "";
   position: absolute;
   bottom: -2px;
-  left: 0;
-  width: 0;
+  left: 50%;
+  width: 100%;
   height: 2px;
-  background: #00509e;
-  transition: width 0.3s ease;
+  background: #C9A96E;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
 }
 
 .nav-link:hover {
-  color: #00509e;
+  color: #C9A96E;
 }
 
 .nav-link:hover::after {
-  width: 100%;
+  transform: translateX(-50%) scaleX(1);
 }
 
 /* Nav Dropdown */
@@ -198,15 +213,15 @@ img {
 }
 
 .nav-dropdown li a:hover {
-  background: #f0f4f8;
-  color: #00509e;
+  background: #f7f5f0;
+  color: #C9A96E;
 }
 
 .nav-dropdown-heading {
   padding: 8px 20px 4px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #00509e;
+  color: #0B1F3A;
   letter-spacing: 0.05em;
 }
 
@@ -1157,7 +1172,7 @@ img {
    Page Hero (subpages)
    =================================== */
 .page-hero {
-  padding-top: 56px;
+  padding-top: 0;
   background: linear-gradient(135deg, #00509e 0%, #003366 100%);
 }
 
@@ -1762,6 +1777,8 @@ img {
 .footer-brand {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .footer-logo-img {
@@ -1788,11 +1805,14 @@ img {
 
 .footer-vision {
   font-family: "Yu Mincho", "Shippori Mincho", "Noto Serif JP", serif;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 15px;
+  color: #C9A96E;
+  font-weight: bold;
   line-height: 1.8;
   margin-top: 20px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(201, 169, 110, 0.6),
+               0 0 20px rgba(201, 169, 110, 0.3);
 }
 
 /* ── Center column: Contact ── */
@@ -1805,6 +1825,11 @@ img {
   font-size: 0.8rem;
   color: #A0AAB2;
   line-height: 1.9;
+}
+.footer-contact .footer-contact-icon {
+  margin-right: 6px;
+  font-style: normal;
+  color: #C9A96E;
 }
 
 .footer-contact a {
@@ -1869,11 +1894,17 @@ img {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.8s ease, transform 0.8s ease;
+  animation: fade-in-fallback 0s 3s forwards; /* safety: show after 3s if JS fails */
 }
 
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
+  animation: none;
+}
+
+@keyframes fade-in-fallback {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ===================================
@@ -1881,7 +1912,7 @@ img {
    =================================== */
 @media (max-width: 1024px) {
   .nav-list {
-    gap: 10px;
+    margin: 0 15px;
   }
   .nav-link {
     font-size: 0.7rem;
@@ -2279,12 +2310,28 @@ img {
     align-items: center;
   }
 
-  .header-inner {
-    height: 56px;
+  .header-top-bar {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 10px;
+    gap: 8px;
   }
 
-  .logo-main {
-    font-size: 0.85rem;
+  .header-main-nav {
+    top: 32px;
+  }
+
+  body {
+    padding-top: 76px; /* 32px + 44px */
+  }
+
+  .header-main-nav-inner {
+    padding: 0 12px;
+    justify-content: space-between;
+  }
+
+  .logo {
+    margin-right: 0;
   }
 
   .programs-grid {

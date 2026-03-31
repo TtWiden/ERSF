@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:ears2023.org)",
+      "Bash(curl:*)",
+      "Bash(start:*)",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/admin/claude-code/ears2023-backup/**)",
+      "Bash(done)",
+      "Bash(python3 -c \":*)",
+      "Bash(python -c \":*)",
+      "Bash(do)",
+      "Bash(sed -i 's|<a href=\"\"index.html\"\" class=\"\"logo\"\">|<a href=\"\"index.html\"\" class=\"\"logo\"\"><img src=\"\"logo2.jpg\"\" alt=\"\"EARS\"\" class=\"\"logo-icon\"\">|' \"$f\")",
+      "Bash(grep:*)",
+      "Bash(cd:*)",
+      "Bash(python:*)",
+      "Bash(sed -i 's|jwelcome\\\\.jpg|jwelcome.png|g; s|jthink\\\\.jpg|jthink.png|g; s|janswer\\\\.jpg|janswer.png|g; s|jcomeon\\\\.jpg|jcomeon.png|g' \"$f\")",
+      "Bash(sed -i 's|jwelcome\\\\.jpg|jwelcome.png|g; s|jthink\\\\.jpg|jthink.png|g; s|janswer\\\\.jpg|janswer.png|g; s|jcomeon\\\\.jpg|jcomeon.png|g' script.js)",
+      "Bash(ls -la C:/Users/admin/claude-code/ears2023-backup/j*.png)",
+      "Bash(ls -la C:/Users/admin/claude-code/ears2023-backup/ichigo*.png)",
+      "Bash(pip show:*)",
+      "Bash(sed -i 's/jwelcome\\\\.jpg/jwelcome.png/g; s/jhappy\\\\.jpg/jhappy.png/g; s/janswer\\\\.jpg/janswer.png/g' \"$f\")",
+      "Bash(echo \"Updated $f\")",
+      "Bash(ls C:/Users/admin/claude-code/ears2023-backup/*.html)",
+      "Read(//c/Users/admin/.ssh/**)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}
