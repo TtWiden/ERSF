@@ -4044,21 +4044,15 @@ img {
   background: #142d52;
 }
 
-/* ── Mobile: fullscreen immersive ── */
+/* ── Mobile: windowed (same as desktop, adjusted size) ── */
 @media (max-width: 768px) {
   .ichigo-chat-panel {
-    right: 0; left: 0; bottom: 0; top: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .ichigo-chat-header {
-    padding-top: env(safe-area-inset-top, 15px);
-  }
-  .ichigo-chat-footer {
-    padding-bottom: env(safe-area-inset-bottom, 15px);
+    right: 12px;
+    bottom: 110px;
+    width: calc(100vw - 24px);
+    max-width: 360px;
+    height: 55vh;
+    border-radius: 16px;
   }
   .ichigo-widget-btn {
     bottom: 16px;
@@ -4068,7 +4062,3 @@ img {
   }
   .ichigo-btn-face { width: 68px; height: 68px; }
 }
-
-/* Hide float btn & lock scroll when chat is open */
-body.chat-open { overflow: hidden; }
-body.chat-open #ichigoBtn { display: none; }
