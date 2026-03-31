@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function() {
   var brandDiv = document.createElement("div");
   brandDiv.className = "nav-drawer-brand";
   brandDiv.innerHTML =
-    '<img class="nav-drawer-logo" src="logo2.png" alt="EARS">' +
+    '<a href="about.html#philosophy" class="nav-drawer-logo-link"><img class="nav-drawer-logo" src="logo-drawer.png" alt="EARS"></a>' +
     '<span class="nav-drawer-brand-name">EARS</span>';
   // Insert brand after backBtn (before nav-list)
   var navList = nav.querySelector(".nav-list");

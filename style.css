@@ -238,7 +238,7 @@ img {
 
 /* Safety clamp: prevent drawer logo from ever growing large */
 .nav-drawer-logo {
-  width: 48px !important;
+  width: 96px !important;
   max-width: 100%;
   height: auto;
 }
@@ -306,6 +306,53 @@ img {
   position: relative;
   z-index: 1;
   padding: 0 24px;
+}
+
+/* ── Hero Crest: Logo only ── */
+.hero-crest {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.crest-link {
+  display: block;
+  cursor: pointer;
+}
+
+.crest-logo {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  animation: crest-logo-in 1s 0.2s ease both,
+             logoBreathe 4s 1.2s ease-in-out infinite;
+}
+
+.crest-link:hover .crest-logo,
+.crest-link:active .crest-logo {
+  transform: scale(1.12);
+  animation-play-state: paused;
+}
+
+@keyframes crest-logo-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes logoBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.1));
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+  }
 }
 
 .hero-title {
@@ -1715,6 +1762,87 @@ img {
 }
 
 /* ===================================
+   Contact Form
+   =================================== */
+.contact-form-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.contact-form-intro {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.9;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.form-group {
+  margin-bottom: 28px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0B1F3A;
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+
+.form-required {
+  color: #C9A96E;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #333;
+  background: #f9fafb;
+  border: 1px solid #dde2e8;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #C9A96E;
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+.form-submit-btn {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 40px auto 0;
+  padding: 14px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: #0B1F3A;
+  border: 2px solid #0B1F3A;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.form-submit-btn:hover {
+  background: #C9A96E;
+  border-color: #C9A96E;
+}
+
+/* ===================================
    Contact
    =================================== */
 .contact {
@@ -2052,13 +2180,23 @@ img {
     border-bottom: 1px solid rgba(201, 169, 110, 0.4);
   }
 
+  .nav-drawer-logo-link {
+    display: block;
+  }
+
   .nav-drawer-logo {
-    width: 48px;
-    height: 48px;
+    width: 96px;
+    height: 96px;
     object-fit: contain;
     border-radius: 50%;
     filter: none;
     opacity: 1;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-drawer-logo:hover,
+  .nav-drawer-logo:active {
+    transform: scale(1.12);
   }
 
   .nav-drawer-brand-name {
@@ -2091,12 +2229,14 @@ img {
   }
 
   .nav-list {
+    flex: 1;
     flex-direction: column;
     gap: 0;
+    justify-content: space-evenly;
     text-align: center;
     pointer-events: auto;
     width: 100%;
-    padding: 20px 0 24px;
+    padding: 0;
   }
 
   /* ── Staggered entrance ── */
@@ -2237,6 +2377,15 @@ img {
 
   .hero-subtitle {
     font-size: 0.95rem;
+  }
+
+  .crest-logo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .hero-crest {
+    margin-bottom: 28px;
   }
 
   .section {
